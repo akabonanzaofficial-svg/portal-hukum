@@ -1,692 +1,1197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>LexNews — Portal Berita Hukum Indonesia</title>
 <meta name="description" content="Portal berita hukum terkini: perundang-undangan, putusan pengadilan, korupsi, pidana umum, hukum bisnis, dan analisis kasus." />
+<meta property="og:title" content="LexNews — Portal Berita Hukum Indonesia" />
+<meta property="og:description" content="Portal berita hukum terkini: perundang-undangan, putusan pengadilan, korupsi, pidana umum, hukum bisnis, dan analisis kasus." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lexnews.id/" />
+<meta property="og:image" content="https://lexnews.id/favicon.ico" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+
+<script type="application/ld+json">
+{ "@context":"https://schema.org","@type":"WebSite","name":"LexNews","url":"https://lexnews.id",
+  "description":"Portal berita hukum Indonesia.","potentialAction":{
+    "@type":"SearchAction","target":"https://lexnews.id/?q={search_term_string}",
+    "query-input":"required name=search_term_string" } }
+</script>
+<script type="application/ld+json">
+{ "@context":"https://schema.org","@type":"Organization","name":"LexNews",
+  "url":"https://lexnews.id","logo":"https://lexnews.id/favicon.ico" }
+</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      ink: { 50:'#f3f5fa', 100:'#e2e8f2', 200:'#c3cde3', 300:'#96a7ce', 400:'#6680b4', 500:'#486199', 600:'#374b7d', 700:'#2d3d64', 800:'#1e2f52', 900:'#101a30', 950:'#0b1120' },
+      gold:{ 50:'#fdf9ef', 100:'#faf0d3', 200:'#f3e0a2', 300:'#e8cf8f', 400:'#dbb95e', 500:'#c9a13b', 600:'#a9822c', 700:'#875f22', 800:'#6b4a1e', 900:'#593e1c' },
+      paper:'#f7f5f0', cream:'#efece4',
+    },
+    fontFamily: {
+      sans:['Inter','system-ui','sans-serif'],
+      serif:['"Playfair Display"','Georgia','serif'],
+    }
+  }}
+};
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
-      colors: {
-        ink: {
-          950: '#0b1120', 900: '#101a30', 800: '#16233f', 700: '#1e2f52', 600: '#2a3f6b',
-        },
-        gold: {
-          300: '#e8cf8f', 400: '#dbb95e', 500: '#c9a13b', 600: '#a9822c',
-        },
-        paper: '#f7f5f0',
-        cream: '#efece4',
-      },
-      boxShadow: {
-        card: '0 1px 2px rgba(16,26,48,.06), 0 8px 24px rgba(16,26,48,.07)',
-        lift: '0 2px 4px rgba(16,26,48,.08), 0 16px 40px rgba(16,26,48,.14)',
-      }
-    }
-  }
-}
-</script>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
 <style>
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', system-ui, sans-serif; background: #f7f5f0; color: #1a2338; }
-  .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-  ::selection { background: #c9a13b; color: #0b1120; }
-  .ticker-track { display: inline-flex; animation: ticker 32s linear infinite; }
-  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+  body { font-family:'Inter',system-ui,sans-serif; background:#f7f5f0; color:#101a30; }
+  .article-body { font-family:'Inter',system-ui,sans-serif; line-height:1.85; color:#2b3550; }
+  .article-body p { margin-bottom:1.1rem; }
+  .article-body p:first-of-type::first-letter {
+    font-family:'Playfair Display',serif; font-size:3.2rem; line-height:1;
+    float:left; padding-right:.6rem; padding-top:.3rem; color:#a9822c; font-weight:700;
+  }
+  .article-body h2 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:#101a30; margin:1.5rem 0 .75rem; }
+  .article-body h3 { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:#101a30; margin:1.25rem 0 .5rem; }
+  .article-body blockquote { border-left:3px solid #c9a13b; padding-left:1.25rem; margin:1.5rem 0; font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:#1e2f52; }
+  .article-body a { color:#a9822c; text-decoration:underline; }
+  .article-body ul, .article-body ol { margin:0 0 1rem 1.25rem; }
+  .article-body ul { list-style:disc; } .article-body ol { list-style:decimal; }
+  .article-body li { margin-bottom:.35rem; }
+  .article-body img { border-radius:.5rem; margin:1rem 0; max-width:100%; height:auto; }
   .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .line-clamp-4 { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
-  .fade-up { animation: fadeUp .5s ease both; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
-  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(16,26,48,.08), 0 18px 44px rgba(16,26,48,.16); }
-  .nav-link { position: relative; }
-  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:#c9a13b; transition: width .25s ease; }
-  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
-  .article-body p { margin-bottom: 1.1rem; line-height: 1.85; }
-  .article-body p:first-of-type::first-letter {
-    font-family: 'Playfair Display', serif; font-size: 3.2rem; line-height: 1;
-    float: left; padding-right: .6rem; padding-top: .3rem; color: #a9822c; font-weight: 700;
-  }
-  .article-body blockquote {
-    border-left: 3px solid #c9a13b; padding-left: 1.25rem; margin: 1.5rem 0;
-    font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15rem; color: #16233f;
-  }
-  #articleModal.open { display: flex; }
-  .scrollbar-thin::-webkit-scrollbar { width: 6px; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { background: #c9a13b66; border-radius: 99px; }
+  .ornament-divider { background-image:linear-gradient(to right, transparent, #c9a13b, transparent); height:2px; }
+  .fade-up { animation:fadeUp .5s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .card-hover { transition:transform .25s ease, box-shadow .25s ease; }
+  .card-hover:hover { transform:translateY(-3px); box-shadow:0 2px 4px rgba(16,26,48,.08), 0 16px 40px rgba(16,26,48,.14); }
+  @media (min-width:768px){ .mobile-sticky-ad{ display:none !important; } }
 </style>
-  <meta property="og:image" content="https://bolt.new/static/og_default.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
-<body class="antialiased">
-
-<!-- ===== TOP BAR ===== -->
-<div class="bg-ink-950 text-slate-300 text-xs">
-  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-9">
-    <div class="flex items-center gap-2">
-      <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-400"></i>
-      <span id="todayDate"></span>
-    </div>
-    <div class="hidden md:flex items-center gap-5">
-      <span class="flex items-center gap-1.5"><i data-lucide="scale" class="w-3.5 h-3.5 text-gold-400"></i> Portal Berita Hukum Terkini</span>
-      <span class="text-gold-400">Jakarta, Indonesia</span>
-    </div>
-  </div>
-</div>
-
-<!-- ===== BREAKING TICKER ===== -->
-<div class="bg-gold-500 text-ink-950">
-  <div class="max-w-7xl mx-auto px-4 flex items-center overflow-hidden ticker-wrap">
-    <span class="flex items-center gap-2 font-bold text-xs uppercase tracking-widest py-2 pr-4 shrink-0">
-      <i data-lucide="zap" class="w-4 h-4"></i> Kilas Berita
-    </span>
-    <div class="overflow-hidden flex-1">
-      <div class="ticker-track whitespace-nowrap text-sm font-medium">
-        <span class="pr-12">Mahkamah Agung menerbitkan pedoman baru persidangan elektronik</span>
-        <span class="pr-12">DPR sepakati revisi UU KPK dibahas pekan ini</span>
-        <span class="pr-12">Komisi Yudisial umumkan hasil rekomendasi etik hakim</span>
-        <span class="pr-12">Pemerintah terbitkan PP baru terkait perlindungan data pribadi</span>
-        <span class="pr-12">Mahkamah Agung menerbitkan pedoman baru persidangan elektronik</span>
-        <span class="pr-12">DPR sepakati revisi UU KPK dibahas pekan ini</span>
-        <span class="pr-12">Komisi Yudisial umumkan hasil rekomendasi etik hakim</span>
-        <span class="pr-12">Pemerintah terbitkan PP baru terkait perlindungan data pribadi</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== HEADER ===== -->
-<header class="bg-ink-900 text-white sticky top-0 z-40 shadow-lg">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="flex items-center justify-between py-4">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-lg bg-gold-500 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
-          <i data-lucide="scale" class="w-6 h-6 text-ink-950"></i>
-        </div>
-        <div>
-          <div class="font-serif text-2xl font-bold leading-none">Lex<span class="text-gold-400">News</span></div>
-          <div class="text-[10px] uppercase tracking-[0.25em] text-slate-400 mt-1">Portal Berita Hukum</div>
-        </div>
-      </a>
-      <div class="flex items-center gap-3">
-        <div class="relative hidden sm:block">
-          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input id="searchInput" type="text" placeholder="Cari berita, UU, putusan…"
-            class="w-56 md:w-72 bg-ink-800 border border-ink-700 rounded-full py-2 pl-9 pr-4 text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gold-500/60 focus:border-gold-500 transition" />
-        </div>
-        <button id="mobileSearchBtn" class="sm:hidden p-2.5 rounded-full bg-ink-800 hover:bg-ink-700 transition">
-          <i data-lucide="search" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-    <nav class="flex gap-6 overflow-x-auto scrollbar-thin pb-3 text-sm font-medium text-slate-300" id="navCategories">
-      <a href="#" data-cat="Semua" class="nav-link active whitespace-nowrap hover:text-white transition">Semua</a>
-      <a href="#" data-cat="Perundang-undangan" class="nav-link whitespace-nowrap hover:text-white transition">Perundang-undangan</a>
-      <a href="#" data-cat="Pidana" class="nav-link whitespace-nowrap hover:text-white transition">Hukum Pidana</a>
-      <a href="#" data-cat="Korupsi" class="nav-link whitespace-nowrap hover:text-white transition">Korupsi</a>
-      <a href="#" data-cat="Perdata" class="nav-link whitespace-nowrap hover:text-white transition">Hukum Perdata</a>
-      <a href="#" data-cat="Bisnis" class="nav-link whitespace-nowrap hover:text-white transition">Hukum Bisnis</a>
-      <a href="#" data-cat="Tata Negara" class="nav-link whitespace-nowrap hover:text-white transition">Tata Negara</a>
-      <a href="#" data-cat="Analisis" class="nav-link whitespace-nowrap hover:text-white transition">Analisis</a>
-    </nav>
-  </div>
-</header>
-
-<!-- Mobile search bar -->
-<div id="mobileSearch" class="hidden px-4 py-3 bg-ink-800 sm:hidden">
-  <div class="relative">
-    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-    <input id="searchInputMobile" type="text" placeholder="Cari berita…"
-      class="w-full bg-ink-900 border border-ink-700 rounded-full py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gold-500/60" />
-  </div>
-</div>
-
-<main class="max-w-7xl mx-auto px-4 py-8">
-
-  <!-- ===== HERO ===== -->
-  <section id="heroSection" class="mb-12"></section>
-
-  <!-- ===== CONTENT ===== -->
-  <div class="grid lg:grid-cols-3 gap-10">
-    <div class="lg:col-span-2">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="font-serif text-2xl font-bold text-ink-900 flex items-center gap-3">
-          <span class="w-8 h-0.5 bg-gold-500 inline-block"></span>
-          <span id="sectionTitle">Berita Terkini</span>
-        </h2>
-        <span id="resultCount" class="text-sm text-slate-500"></span>
-      </div>
-      <div id="newsGrid" class="grid sm:grid-cols-2 gap-6"></div>
-      <div id="emptyState" class="hidden text-center py-16">
-        <i data-lucide="search-x" class="w-12 h-12 mx-auto text-slate-300 mb-4"></i>
-        <p class="text-slate-500">Tidak ada berita yang cocok dengan pencarian Anda.</p>
-      </div>
-    </div>
-
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="space-y-10">
-      <div class="bg-ink-900 rounded-2xl p-6 text-white shadow-card">
-        <h3 class="font-serif text-xl font-bold flex items-center gap-2 mb-5">
-          <i data-lucide="flame" class="w-5 h-5 text-gold-400"></i> Terpopuler
-        </h3>
-        <ol id="popularList" class="space-y-5"></ol>
-      </div>
-
-      <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100">
-        <h3 class="font-serif text-xl font-bold text-ink-900 flex items-center gap-2 mb-5">
-          <i data-lucide="gavel" class="w-5 h-5 text-gold-600"></i> Agenda Sidang & Regulasi
-        </h3>
-        <ul class="space-y-4 text-sm">
-          <li class="flex gap-3">
-            <span class="shrink-0 bg-gold-500/15 text-gold-600 font-semibold rounded-md px-2 py-1 h-fit text-xs">10 Des</span>
-            <span class="text-slate-600 leading-relaxed">Rapat paripurna pembahasan Rancangan UU Perlindungan Data Pribadi.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="shrink-0 bg-gold-500/15 text-gold-600 font-semibold rounded-md px-2 py-1 h-fit text-xs">12 Des</span>
-            <span class="text-slate-600 leading-relaxed">Pembacaan putusan lanjutan perkara dugaan tindak pidana korupsi.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="shrink-0 bg-gold-500/15 text-gold-600 font-semibold rounded-md px-2 py-1 h-fit text-xs">15 Des</span>
-            <span class="text-slate-600 leading-relaxed">Sosialisasi pedoman persidangan elektronik bagi kuasa hukum.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="shrink-0 bg-gold-500/15 text-gold-600 font-semibold rounded-md px-2 py-1 h-fit text-xs">18 Des</span>
-            <span class="text-slate-600 leading-relaxed">Batas akhir pemberian masukan publik atas rancangan peraturan baru.</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="bg-gradient-to-br from-gold-500 to-gold-600 rounded-2xl p-6 text-ink-950 shadow-card">
-        <i data-lucide="mail" class="w-8 h-8 mb-3"></i>
-        <h3 class="font-serif text-xl font-bold mb-2">Naskah Hukum Mingguan</h3>
-        <p class="text-sm opacity-80 mb-4">Ringkasan perkembangan hukum terpenting, setiap Senin di kotak masuk Anda.</p>
-        <form id="newsletterForm" class="flex flex-col gap-3">
-          <input type="email" required placeholder="alamat@email.com"
-            class="rounded-lg px-4 py-2.5 text-sm bg-white/90 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ink-900" />
-          <button class="bg-ink-950 text-white font-semibold text-sm rounded-lg py-2.5 hover:bg-ink-800 transition flex items-center justify-center gap-2">
-            <i data-lucide="send" class="w-4 h-4"></i> Berlangganan
-          </button>
-          <p id="newsletterMsg" class="hidden text-xs font-semibold text-ink-900 bg-white/60 rounded-md px-3 py-2"></p>
-        </form>
-      </div>
-    </aside>
-  </div>
-</main>
-
-<!-- ===== FOOTER ===== -->
-<footer class="bg-ink-950 text-slate-400 mt-8">
-  <div class="max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-4 gap-10">
-    <div class="md:col-span-2">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-lg bg-gold-500 flex items-center justify-center">
-          <i data-lucide="scale" class="w-5 h-5 text-ink-950"></i>
-        </div>
-        <span class="font-serif text-2xl font-bold text-white">Lex<span class="text-gold-400">News</span></span>
-      </div>
-      <p class="text-sm leading-relaxed max-w-md">Portal berita hukum independen yang berkomitmen menghadirkan informasi akurat, berimbang, dan mendalam seputar perundang-undangan, peradilan, dan dinamika hukum di Indonesia.</p>
-    </div>
-    <div>
-      <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Rubrikasi</h4>
-      <ul class="space-y-2.5 text-sm">
-        <li><a href="#" data-footer-cat="Perundang-undangan" class="hover:text-gold-400 transition">Perundang-undangan</a></li>
-        <li><a href="#" data-footer-cat="Pidana" class="hover:text-gold-400 transition">Hukum Pidana</a></li>
-        <li><a href="#" data-footer-cat="Korupsi" class="hover:text-gold-400 transition">Korupsi</a></li>
-        <li><a href="#" data-footer-cat="Bisnis" class="hover:text-gold-400 transition">Hukum Bisnis</a></li>
-        <li><a href="#" data-footer-cat="Analisis" class="hover:text-gold-400 transition">Analisis</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Kontak</h4>
-      <ul class="space-y-3 text-sm">
-        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i> Jakarta Selatan, Indonesia</li>
-        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-gold-400"></i> redaksi@lexnews.id</li>
-        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold-400"></i> (021) 555-0123</li>
-      </ul>
-      <div class="flex gap-3 mt-5">
-        <a href="#" class="w-9 h-9 rounded-full bg-ink-800 flex items-center justify-center hover:bg-gold-500 hover:text-ink-950 transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
-        <a href="#" class="w-9 h-9 rounded-full bg-ink-800 flex items-center justify-center hover:bg-gold-500 hover:text-ink-950 transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
-        <a href="#" class="w-9 h-9 rounded-full bg-ink-800 flex items-center justify-center hover:bg-gold-500 hover:text-ink-950 transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
-      </div>
-    </div>
-  </div>
-  <div class="border-t border-ink-800">
-    <div class="max-w-7xl mx-auto px-4 py-5 text-xs flex flex-col sm:flex-row justify-between gap-2">
-      <span>© 2026 LexNews. Seluruh hak cipta dilindungi.</span>
-      <span>Berita dalam situs ini bersifat ilustratif untuk keperluan demo.</span>
-    </div>
-  </div>
-</footer>
-
-<!-- ===== ARTICLE MODAL ===== -->
-<div id="articleModal" class="open hidden fixed inset-0 z-50 bg-ink-950/70 backdrop-blur-sm items-start justify-center overflow-y-auto p-4 sm:p-8" role="dialog" aria-modal="true">
-  <div class="bg-paper w-full max-w-3xl rounded-2xl shadow-lift my-4 fade-up overflow-hidden">
-    <div class="relative">
-      <img id="modalImage" src="" alt="" class="w-full h-56 sm:h-72 object-cover" />
-      <button id="modalClose" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ink-950/70 text-white flex items-center justify-center hover:bg-gold-500 hover:text-ink-950 transition" aria-label="Tutup">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
-    <div class="p-6 sm:p-10">
-      <span id="modalCategory" class="inline-block bg-gold-500/15 text-gold-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4"></span>
-      <h1 id="modalTitle" class="font-serif text-2xl sm:text-4xl font-bold text-ink-900 leading-tight mb-4"></h1>
-      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-b border-slate-200 pb-5 mb-6">
-        <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5"></i> <span id="modalAuthor"></span></span>
-        <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> <span id="modalDate"></span></span>
-        <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> <span id="modalRead"></span></span>
-      </div>
-      <div id="modalBody" class="article-body text-slate-700 text-[15px]"></div>
-      <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
-        <span class="text-xs text-slate-400">Bagikan artikel ini</span>
-        <div class="flex gap-2">
-          <button class="shareBtn w-9 h-9 rounded-full bg-ink-900 text-white flex items-center justify-center hover:bg-gold-500 hover:text-ink-950 transition" aria-label="Salin tautan"><i data-lucide="link" class="w-4 h-4"></i></button>
-          <button class="shareBtn w-9 h-9 rounded-full bg-ink-900 text-white flex items-center justify-center hover:bg-gold-500 hover:text-ink-950 transition" aria-label="Bagikan"><i data-lucide="share-2" class="w-4 h-4"></i></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<body>
+<div id="root"></div>
 
 <script>
-// ============ DATA BERITA (ilustratif) ============
-const ARTICLES = [
-  {
-    id: 1,
-    title: "Mahkamah Agung Terbitkan Pedoman Baru Persidangan Elektronik untuk Seluruh Pengadilan",
-    category: "Perundang-undangan",
-    excerpt: "Mahkamah Agung resmi mengeluarkan pedoman persidangan elektronik yang mewajibkan seluruh pengadilan di Indonesia mengadopsi e-litigasi secara bertahap mulai tahun depan.",
-    author: "Salsabila Rahma",
-    date: "2026-12-05",
-    views: 8421,
-    featured: true,
-    image: "https://images.pexels.com/photos/5669602/pexels-photo-5669602.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Mahkamah Agung Republik Indonesia resmi menerbitkan pedoman baru mengenai persidangan elektronik yang akan berlaku bagi seluruh pengadilan di seluruh Indonesia. Pedoman ini menjadi tonggak sejarah modernisasi peradilan nasional yang dimulai sejak masa pandemi lalu.",
-      "Ketua Mahkamah Agung menyampaikan bahwa transformasi digital persidangan bukan lagi pilihan, melainkan kebutuhan untuk mempercepat pelayanan hukum masyarakat. Dengan e-litigasi, para pihak tidak harus selalu hadir secara fisik di ruang sidang.",
-      "\"Kehadiran persidangan elektronik memangkas waktu dan biaya proses berperkara, khususnya bagi masyarakat di daerah terpencil,\" ujar pejabat tinggi Mahkamah Agung dalam paparan resminya, Kamis (5/12).",
-      "Dalam pedoman tersebut, pengajuan berita acara, salinan putusan, dan bukti perkara dapat dilakukan sepenuhnya melalui sistem e-Court. Para hakim juga diwajibkan mengikuti pelatihan sertifikasi literasi digital sebelum menangani perkara secara virtual.",
-      "Sejumlah akademisi hukum menyambut positif langkah ini, namun mengingatkan pentingnya pemerataan akses internet dan jaminan keamanan data para pihak. Kelembagaan pengawasan juga dinilai perlu diperkuat agar prinsip persidangan terbuka tetap terjaga.",
-      "Pemerintah bersama Dewan Peradilan diproyeksikan menyiapkan infrastruktur pendukung di pengadilan tingkat pertama hingga akhir tahun depan."
-    ]
-  },
-  {
-    id: 2,
-    title: "DPR Sepakati Pembahasan Revisi UU Kejaksaan Pekan Ini",
-    category: "Tata Negara",
-    excerpt: "Komisi III DPR RI memasukkan revisi Undang-Undang Kejaksaan ke dalam prolegnas prioritas dan akan segera menyelenggarakan pembahasan bersama pemerintah.",
-    author: "Bimo Ardiansyah",
-    date: "2026-12-04",
-    views: 6110,
-    image: "https://images.pexels.com/photos/1550337/pexels-photo-1550337.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Komisi III DPR RI resmi memasukkan Rancangan Undang-Undang tentang Revisi Undang-Undang Kejaksaan ke dalam daftar program pembahasan pekan ini. Keputusan tersebut diambil setelah serangkaian konsultasi dengan pemerintah dan sejumlah pakar hukum pidana.",
-      "Salah satu poin yang menjadi sorotan adalah perubahan terkait mekanisme pengawasan terhadap penyidik dan penuntut umum, serta kejelasan hierarki surat perintah dalam penuntutan perkara pidana.",
-      "Sejumlah lembaga swadaya masyarakat meminta pembahasan dilakukan secara terbuka. Mereka menilai ruang publik perlu diberi akses penuh untuk memberikan masukan guna memastikan rancangan tidak memperlebar ruang kesewenang-wenangan.",
-      "\"Reformasi kelembagaan kejaksaan harus berorientasi pada akuntabilitas, bukan penguasaan,\" ujar peneliti hukum dalam sebuah diskusi publik pekan lalu.",
-      "Pemerintah melalui Kementerian Hukum menegaskan pembahasan akan mengedepankan prinsip kehati-hatian dan konsultasi publik yang partisipatif."
-    ]
-  },
-  {
-    id: 3,
-    title: "Jaksa Penuntut Umum Tuntut Hukuman Maksimal dalam Perkara Dugaan Korupsi Dana Desa",
-    category: "Korupsi",
-    excerpt: "Tim jaksa penuntut umum menuntut hukuman penjara seumur hidup dan perampasan aset senilai miliaran rupiah terhadap terdakwa mantan kepala desa dalam perkara dugaan korupsi dana desa.",
-    author: "Rini Kartika",
-    date: "2026-12-04",
-    views: 9930,
-    image: "https://images.pexels.com/photos/5327471/pexels-photo-5327471.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Tim jaksa penuntut umum pada pengadilan tindak pidana korupsi menuntut hukuman penjara seumur hidup terhadap terdakwa mantan kepala desa yang didakwa melakukan penggelapan anggaran pembangunan dana desa senilai belasan miliar rupiah.",
-      "Dalam surat tuntutannya yang dibacakan dalam sidang berlangsung lebih dari tiga jam, jaksa mengungkap terdakwa terbukti secara bersama-sama dan berencana melakukan perbuatan yang dipersalahkan dalam hukum pidana korupsi.",
-      "Pihak penuntut juga menuntut pembayaran uang pengganti dan perampasan aset berupa sejumlah kendaraan, tanah, serta rekening atas nama terdakwa dan pihak terkait.",
-      "\"Perbuatan terdakwa merampas hak hidup layak masyarakat desa yang jauh lebih membutuhkan anggaran tersebut,\" kata jaksa dalam pembacaan tuntutan.",
-      "Tim kuasa hukum terdakwa memohon waktu untuk menyiapkan pembelaan dan menyatakan akan membantah seluruh dakwaan pada sidang berikutnya. Majelis hakim menetapkan jadwal pemeriksaan dalam pekan mendatang."
-    ]
-  },
-  {
-    id: 4,
-    title: "Pemerintah Terbitkan Peraturan Pemerintah Pelaksana Perlindungan Data Pribadi",
-    category: "Perundang-undangan",
-    excerpt: "Peraturan Pemerintah pelaksana UU Perlindungan Data Pribadi akhirnya ditandatangani, mengatur kewajiban pengendali data, sanksi administratif, dan lembaga pengawas.",
-    author: "Ahmad Fauzan",
-    date: "2026-12-03",
-    views: 7240,
-    image: "https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Pemerintah resmi menandatangani Peraturan Pemerintah yang menjadi aturan pelaksana dari Undang-Undang Perlindungan Data Pribadi. Aturan ini dinantikan pelaku usaha sejak undang-undang induknya disahkan.",
-      "Peraturan tersebut mengatur secara rinci kewajiban pengendali data, batasan pemrosesan, mekanisme pemberitahuan kebocoran data, hingga pembentukan lembaga pengawas perlindungan data pribadi.",
-      "Sanksi administratif yang dapat dijatuhi pelanggar mencakup teguran tertulis, penghentian sementara pemrosesan data, penghapusan data, hingga denda administratif sebesar dua persen dari pendapatan tahunan.",
-      "Asosiasi teknologi digital menyatakan siap mendampingi anggotanya beradaptasi, namun meminta masa transisi yang memadai bagi usaha kecil dan menengah.",
-      "Para pemberi jasa layanan digital diimbau segera menyesuaikan kebijakan privasi, memperkuat keamanan sistem, dan menunjuk pejabat pelindungan data sebelum masa transisi berakhir."
-    ]
-  },
-  {
-    id: 5,
-    title: "Komisi Yudisial Umumkan Hasil Rekomendasi Etik atas Laporan terhadap Hakim",
-    category: "Tata Negara",
-    excerpt: "Majelis nasional Komisi Yudisial memutus sejumlah laporan etik dan menjatuhkan rekomendasi pemberhentian sementara kepada satu hakim yang terbukti melanggar kodrat.",
-    author: "Salsabila Rahma",
-    date: "2026-12-02",
-    views: 5390,
-    image: "https://images.pexels.com/photos/1118868/pexels-photo-1118868.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Majelis nasional Komisi Yudisial mengumumkan hasil pemeriksaan sejumlah laporan etik terhadap hakim pada pengadilan tingkat pertama. Salah satu hakim dinyatakan terbukti melanggar kodrat dan tata laku hakim.",
-      "Sebagai konsekuensinya, Komisi Yudisial merekomendasikan pemberhentian sementara kepada hakim bersangkutan selama proses hukum berjalan, sesuai kewenangan yang dimiliki lembaga pengawas hakim tersebut.",
-      "Dalam keterangan resminya, Komisi Yudisial menegaskan seluruh proses pemeriksaan telah mengikuti asas-asas peradilan yang adil, termasuk hak pembelaan bagi pihak yang dilaporkan.",
-      "Sebagian laporan lainnya dinyatakan tidak terbukti dan hakim bersangkutan direhabilitasi nama baiknya. Lembaga ini mengimbau masyarakat tetap melaporkan dugaan pelanggaran melalui saluran resmi."
-    ]
-  },
-  {
-    id: 6,
-    title: "Pengadilan Negeri Putus Perkara Sengketa Tanah Warisan Setelah Bersidang Empat Tahun",
-    category: "Perdata",
-    excerpt: "Majelis hakim Pengadilan Negeri mengabulkan gugatan ahli waris dan membatalkan sejumlah akta jual beli atas tanah warisan yang diperoleh secara tidak sah.",
-    author: "Bimo Ardiansyah",
-    date: "2026-12-01",
-    views: 3180,
-    image: "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Setelah proses persidangan yang berjalan lebih dari empat tahun, Pengadilan Negeri akhirnya membacakan putusan atas perkara sengketa tanah warisan yang melibatkan puluhan ahli waris dan pihak ketiga.",
-      "Majelis hakim dalam amar putusannya mengabulkan gugatan ahli waris pemohon dan menyatakan sejumlah akta jual beli atas objek sengketa batal demi hukum karena diperoleh tanpa persetujuan seluruh ahli waris.",
-      "Majelis juga memerintahkan para termohon untuk menyerahkan kembali penggunaan tanah serta membayar ganti rugi materiil sesuai nilai asesmen bukti persidangan.",
-      "Kuasa hukum pemohon menyatakan putusan ini menjadi preseden penting dalam perlindungan hak ahli waris atas harta peninggalan. Para termohon menyatakan akan mempertimbangkan upaya hukum banding dalam tenggat yang ditentukan."
-    ]
-  },
-  {
-    id: 7,
-    title: "Analisis: Implikasi Putusan Uji Materiil terhadap Kepastian Hukum Investasi",
-    category: "Analisis",
-    excerpt: "Putusan pengujian undang-undang terkait sektor investasi menimbulkan dilema antara supremasi konstitusi dan kepastian hukum bagi pelaku usaha. Sejumlah akademisi menimbangnya.",
-    author: "Prof. Hendra Wijaya, S.H., M.H.",
-    date: "2026-11-30",
-    views: 4720,
-    image: "https://images.pexels.com/photos/3773489/pexels-photo-3773489.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Putusan pengujian materiil undang-undang di sektor investasi yang baru saja dibacakan menimbulkan perdebatan sengit di kalangan akademisi dan praktisi hukum bisnis. Di satu sisi, putusan tersebut menegaskan supremasi konstitusi; di sisi lain, muncul kekhawatiran terhadap kepastian hukum.",
-      "Para investor menyatakan perubahan aturan di tengah jalan berpotensi menimbulkan risiko ketidakpastian kontraktual, terutama bagi perjanjian jangka panjang yang telah mengacu pada aturan lama.",
-      "\"Kaidah konstitusional yang baik menuntut transisi hukum yang terukur, bukan pemutusan seketika,\" jelas seorang guru besar hukum tata negara dalam kolom analisisnya.",
-      "Sejumlah rekomendasi yang muncul antara lain penerapan klausul grandfathering, penyusunan aturan pelaksana segera setelah putusan, serta dialog berkelanjutan antara regulator dan pelaku usaha.",
-      "Yang jelas, keseimbangan antara penghormatan konstitusi dan stabilitas iklim investasi menjadi pekerjaan rumah regulasi hukum Indonesia ke depan."
-    ]
-  },
-  {
-    id: 8,
-    title: "Penegak Hukum Bongkar Praktik Pencucian Uang Melalui Aset Kripto",
-    category: "Pidana",
-    excerpt: "Penyidik mengungkap pola baru pencucian uang menggunakan mata uang kripto dan menetapkan sejumlah orang sebagai tersangka dengan nilai transaksi ratusan miliar rupiah.",
-    author: "Rini Kartika",
-    date: "2026-11-29",
-    views: 6670,
-    image: "https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Penyidik resmi menetapkan sejumlah orang sebagai tersangka dalam pengungkapan kasus pencucian uang melalui transaksi mata uang kripto dengan nilai yang mencapai ratusan miliar rupiah.",
-      "Dari hasil penyidikan, dugaan pelaku memindahkan hasil tindak pidana asal ke berbagai dompet digital lalu mengonversinya melalui bursa tanpa melalui sistem keuangan resmi agar tidak terlacak.",
-      "Pihak berwenang menegaskan pemanfaatan teknologi tidak menghapus tanggung jawab pidana. Kolaborasi internasional telah dijalin untuk menelusuri aliran aset lintas negara.",
-      "Masyarakat diimbau berhati-hati menggunakan layanan tukar kripto yang tidak berizin, sebab berisiko dimanfaatkan untuk aktivitas melawan hukum dan tidak mendapat perlindungan hukum."
-    ]
-  },
-  {
-    id: 9,
-    title: "Merger Dua Raksasa Ritel Lolos Penilaian Komisi Pengawas Persaingan Usaha",
-    category: "Bisnis",
-    excerpt: "Komisi pengawas persaingan usaha menyatakan rencana penggabungan dua perusahaan ritel terbesar tidak menimbulkan efek monopolistik dengan syarat tertentu.",
-    author: "Ahmad Fauzan",
-    date: "2026-11-28",
-    views: 2950,
-    image: "https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Komisi pengawas persaingan usaha resmi menyatakan rencana penggabungan usaha dua perusahaan ritel terbesar di tanah air tidak menimbulkan efek monopolistik dan dapat dilanjutkan dengan pemenuhan sejumlah syarat.",
-      "Dalam kajian pasarnya, lembaga tersebut menilai persaingan tetap berjalan sehat karena kehadiran pemain daring yang terus bertumbuh menekan struktur pasar.",
-      "Meski demikian, pihak pengawas menetapkan kewajiban pasca-penggabungan berupa transparansi harga, larangan penyalahgunaan posisi dominan, dan pelaporan berkala atas perkembangan pangsa pasar.",
-      "Asosiasi pedagang kecil mengapresiasi adanya kewajiban tersebut, namun mengingatkan pengawasan harus berjalan aktif agar jaringan usaha mikro tetap terlindungi."
-    ]
-  },
-  {
-    id: 10,
-    title: "Vonis Bebas dalam Perkara Tindak Pidana Iptek Memicu Debat Publik",
-    category: "Pidana",
-    excerpt: "Majelis hakim menjatuhkan vonis bebas dalam perkara dugaan penyalahgunaan teknologi dan informasi, memicu pro-kontra di kalangan pengamat hukum pidana.",
-    author: "Bimo Ardiansyah",
-    date: "2026-11-27",
-    views: 5540,
-    image: "https://images.pexels.com/photos/1589526/pexels-photo-1589526.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Majelis hakim menjatuhkan vonis bebas dalam perkara dugaan tindak pidana di bidang teknologi informasi yang mendapat sorotan publik luas. Majelis menilai elemen kesalahan terdakwa tidak terbukti secara sah dan meyakinkan.",
-      "Dalam pertimbangannya, majelis menekankan prinsip praduga tak bersalah serta pentingnya bukti elektronik yang diproses sesuai hukum acara pidana.",
-      "Para pengamat hukum memberikan respons beragam. Sebagian menilai vonis tersebut menunjukkan keberanian majelis menjaga independensi; sebagian lainnya mendesak penyidik memperbaiki kualitas penanganan perkara digital.",
-      "Penuntut umum menyatakan akan mempelajari putusan untuk menimbang upaya hukum yang tersedia. Sementara itu, pemerhati kebebasan berekspresi menyambut putusan tersebut sebagai penguatan hak asasi di ruang digital."
-    ]
-  },
-  {
-    id: 11,
-    title: "Kasasi Ditolak, Putusan Sengketa Kontrak Kerja Sama Menjadi Tetap",
-    category: "Perdata",
-    excerpt: "Mahkamah Agung menolak kasasi dan mempertahankan putusan pengadilan tinggi yang menyatakan pihak termohon lalai melaksanakan kontrak kerja sama proyek.",
-    author: "Salsabila Rahma",
-    date: "2026-11-26",
-    views: 2260,
-    image: "https://images.pexels.com/photos/4427430/pexels-photo-4427430.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Mahkamah Agung menolak seluruh argumen permohonan kasasi dalam sengketa kontrak kerja sama proyek dan menguatkan putusan pengadilan tinggi yang sebelumnya dijatuhkan.",
-      "Dalam pertimbangan hukumnya, majelis jumlah hakim menegaskan para pihak terikat pada klausul yang telah disepakati dan pihak termohon terbukti lalai melaksanakan kewajibannya secara bertahap.",
-      "Penolakan kasasi ini membuat para pihak wajib melaksanakan putusan secara sukarela dalam tenggat tertentu, sebelum eksekusi pengadilan dilakukan atas permohonan pemenang perkara.",
-      "Praktisi hukum kontrak menilai putusan ini menegaskan pentingnya perumusan klausul yang jelas, termasuk mekanisme penyelesaian sengketa dan konsekuensi keterlambatan."
-    ]
-  },
-  {
-    id: 12,
-    title: "Pemerintah Persiapkan Rancangan Aturan Baru Ekonomi Digital Lintas Batas",
-    category: "Bisnis",
-    excerpt: "Kementerian terkait membuka penerimaan masukan publik atas rancangan aturan ekonomi digital yang mengatur pajak, perlindungan konsumen, dan tanggung jawab platform.",
-    author: "Ahmad Fauzan",
-    date: "2026-11-25",
-    views: 3410,
-    image: "https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    body: [
-      "Kementerian terkait resmi membuka penerimaan masukan publik atas rancangan peraturan ekonomi digital yang mengatur berbagai aspek lintas batas, mulai dari kewajiban pajak hingga tanggung jawab platform.",
-      "Rancangan tersebut memuat ketentuan perlindungan konsumen digital, kewajiban penyelenggara sistem elektronik asing yang memiliki kehadiran signifikan di dalam negeri, serta mekanisme kerja sama penegakan lintas negara.",
-      "Pemerintah menargetkan aturan ini selesai dibahas tahun depan sebagai bagian dari agenda penguatan ekonomi digital nasional.",
-      "Publik dapat mengirimkan masukan melalui kanal resmi yang disediakan hingga akhir bulan ini. Sejumlah kamar dagang telah mengumumkan akan mengirimkan studi dampak menyeluruh."
-    ]
-  }
-];
+const { useState, useEffect, useMemo } = React;
+const h = React.createElement;
+const F = React.Fragment;
 
-const CAT_LABEL = {
-  "Perundang-undangan": "Perundang-undangan",
-  "Pidana": "Hukum Pidana",
-  "Korupsi": "Korupsi",
-  "Perdata": "Hukum Perdata",
-  "Bisnis": "Hukum Bisnis",
-  "Tata Negara": "Tata Negara",
-  "Analisis": "Analisis"
+// ================= KONFIGURASI SITUS =================
+const SITE = {
+  name: 'LexNews',
+  domain: 'lexnews.id',
+  tagline: 'Portal Berita Hukum Indonesia',
+  description: 'Portal berita hukum terkini: perundang-undangan, putusan pengadilan, korupsi, pidana umum, hukum bisnis, dan analisis kasus.'
 };
 
-// ============ STATE ============
-let activeCategory = "Semua";
-let searchQuery = "";
+const NAV_ITEMS = [
+  { key:'home',        label:'Beranda',    path:'/' },
+  { key:'berita',      label:'Berita',     path:'/berita' },
+  { key:'opini',       label:'Opini',      path:'/opini' },
+  { key:'putusan',     label:'Putusan',    path:'/putusan' },
+  { key:'analisa',     label:'Analisa',    path:'/analisa' },
+  { key:'lembaga',     label:'Lembaga',    path:'/lembaga' },
+  { key:'konsultasi',  label:'Konsultasi', path:'/konsultasi' },
+];
 
-// ============ HELPERS ============
-const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const fmtShort = iso => new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-const readTime = a => `${Math.max(2, Math.round(a.body.join(" ").split(" ").length / 180))} menit baca`;
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const TYPES = {
+  berita:     { title:'Berita',     desc:'Kabar hukum terkini dari dalam dan luar negeri', icon:'newspaper' },
+  opini:      { title:'Opini',      desc:'Pandangan dan gagasan para praktisi hukum',      icon:'pen-line' },
+  putusan:    { title:'Putusan',    desc:'Ringkasan putusan pengadilan terpilih',          icon:'gavel' },
+  analisa:    { title:'Analisa',    desc:'Kajian mendalam atas isu hukum aktual',          icon:'scale' },
+  lembaga:    { title:'Lembaga',    desc:'Direktori institusi hukum Indonesia',            icon:'building-2' },
+  konsultasi: { title:'Konsultasi', desc:'Tanya jawab hukum bersama para ahli',            icon:'message-circle' },
+};
 
-function filtered() {
-  return ARTICLES.filter(a => {
-    const okCat = activeCategory === "Semua" || a.category === activeCategory;
-    const q = searchQuery.trim().toLowerCase();
-    const okQ = !q || (a.title + " " + a.excerpt + " " + a.category + " " + a.author).toLowerCase().includes(q);
-    return okCat && okQ;
-  });
+const KATEGORI_BERITA_COLORS = {
+  'Pidana':'bg-rose-700', 'Korupsi':'bg-amber-700', 'Perdata':'bg-blue-700',
+  'Bisnis':'bg-emerald-700', 'Tata Negara':'bg-indigo-700',
+  'Perundang-undangan':'bg-ink-700', 'Analisis':'bg-purple-700',
+};
+
+const FALLBACK_IMG = 'https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&w=800';
+
+// ================= DATA EMBEDDED (FALLBACK) =================
+const DATA_FALLBACK = {
+  meta: { version: 'embedded-2026-12' },
+
+  berita: [
+    { id:1, slug:'ma-pedoman-persidangan-elektronik-2026', title:'Mahkamah Agung Terbitkan Pedoman Baru Persidangan Elektronik', summary:'MA resmi mengeluarkan pedoman persidangan elektronik yang mewajibkan seluruh pengadilan mengadopsi e-litigasi secara bertahap mulai tahun depan.', category:'Perundang-undangan', author:'Salsabila Rahma', image_url:'https://images.pexels.com/photos/5669602/pexels-photo-5669602.jpeg?auto=compress&w=800', published_at:'2026-12-05T08:00:00Z', featured:true, views:8421,
+      content:'<p>Mahkamah Agung Republik Indonesia resmi menerbitkan pedoman baru mengenai persidangan elektronik yang berlaku bagi seluruh pengadilan di seluruh Indonesia. Pedoman ini menjadi tonggak sejarah modernisasi peradilan nasional yang dimulai sejak masa pandemi.</p><p>Ketua Mahkamah Agung menyampaikan bahwa transformasi digital persidangan bukan lagi pilihan, melainkan kebutuhan untuk mempercepat pelayanan hukum masyarakat.</p><blockquote>"Kehadiran persidangan elektronik memangkas waktu dan biaya proses berperkara, khususnya bagi masyarakat di daerah terpencil," ujar pejabat tinggi Mahkamah Agung.</blockquote><p>Sejumlah akademisi hukum menyambut positif langkah ini, namun mengingatkan pentingnya pemerataan akses internet dan jaminan keamanan data para pihak.</p>' },
+
+    { id:2, slug:'revisi-uu-kejaksaan-dpr', title:'DPR Sepakati Pembahasan Revisi UU Kejaksaan Pekan Ini', summary:'Komisi III DPR memasukkan revisi UU Kejaksaan ke dalam prolegnas prioritas dan akan segera menyelenggarakan pembahasan bersama pemerintah.', category:'Tata Negara', author:'Bimo Ardiansyah', image_url:'https://images.pexels.com/photos/1550337/pexels-photo-1550337.jpeg?auto=compress&w=800', published_at:'2026-12-04T10:30:00Z', featured:false, views:6110,
+      content:'<p>Komisi III DPR RI resmi memasukkan Rancangan Undang-Undang tentang Revisi UU Kejaksaan ke dalam daftar program pembahasan pekan ini. Keputusan tersebut diambil setelah serangkaian konsultasi dengan pemerintah dan pakar hukum pidana.</p><p>Salah satu poin yang menjadi sorotan adalah perubahan terkait mekanisme pengawasan terhadap penyidik dan penuntut umum, serta kejelasan hierarki surat perintah dalam penuntutan perkara pidana.</p><p>Sejumlah lembaga swadaya masyarakat meminta pembahasan dilakukan secara terbuka. Mereka menilai ruang publik perlu diberi akses penuh untuk memberikan masukan.</p>' },
+
+    { id:3, slug:'tuntutan-maksimal-korupsi-dana-desa', title:'Jaksa Tuntut Hukuman Maksimal dalam Perkara Korupsi Dana Desa', summary:'Tim JPU menuntut hukuman penjara seumur hidup dan perampasan aset miliaran rupiah terhadap mantan kepala desa dalam perkara dugaan korupsi dana desa.', category:'Korupsi', author:'Rini Kartika', image_url:'https://images.pexels.com/photos/5327471/pexels-photo-5327471.jpeg?auto=compress&w=800', published_at:'2026-12-04T07:15:00Z', featured:true, views:9930,
+      content:'<p>Tim jaksa penuntut umum pada pengadilan tindak pidana korupsi menuntut hukuman penjara seumur hidup terhadap terdakwa mantan kepala desa yang didakwa melakukan penggelapan anggaran pembangunan dana desa senilai belasan miliar rupiah.</p><p>Dalam surat tuntutannya, jaksa mengungkap terdakwa terbukti secara bersama-sama dan berencana melakukan perbuatan yang dipersalahkan dalam hukum pidana korupsi.</p><p>Pihak penuntut juga menuntut pembayaran uang pengganti dan perampasan aset berupa sejumlah kendaraan, tanah, serta rekening atas nama terdakwa.</p><p>"Perbuatan terdakwa merampas hak hidup layak masyarakat desa yang jauh lebih membutuhkan anggaran tersebut," kata jaksa dalam pembacaan tuntutan.</p>' },
+
+    { id:4, slug:'pp-perlindungan-data-pribadi-terbit', title:'Pemerintah Terbitkan PP Pelaksana Perlindungan Data Pribadi', summary:'Peraturan Pemerintah pelaksana UU PDP akhirnya ditandatangani, mengatur kewajiban pengendali data, sanksi administratif, dan lembaga pengawas.', category:'Perundang-undangan', author:'Ahmad Fauzan', image_url:'https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&w=800', published_at:'2026-12-03T09:00:00Z', featured:false, views:7240,
+      content:'<p>Pemerintah resmi menandatangani Peraturan Pemerintah yang menjadi aturan pelaksana dari Undang-Undang Perlindungan Data Pribadi. Aturan ini dinantikan pelaku usaha sejak UU induknya disahkan.</p><p>Peraturan tersebut mengatur secara rinci kewajiban pengendali data, batasan pemrosesan, mekanisme pemberitahuan kebocoran data, hingga pembentukan lembaga pengawas perlindungan data pribadi.</p><p>Sanksi administratif yang dapat dijatuhi pelanggar mencakup teguran tertulis, penghentian sementara pemrosesan data, hingga denda administratif sebesar dua persen dari pendapatan tahunan.</p>' },
+
+    { id:5, slug:'ky-rekomendasi-etik-hakim', title:'Komisi Yudisial Umumkan Hasil Rekomendasi Etik atas Laporan terhadap Hakim', summary:'Majelis nasional Komisi Yudisial memutus sejumlah laporan etik dan merekomendasikan pemberhentian sementara kepada satu hakim yang terbukti melanggar kode etik.', category:'Tata Negara', author:'Salsabila Rahma', image_url:'https://images.pexels.com/photos/1118868/pexels-photo-1118868.jpeg?auto=compress&w=800', published_at:'2026-12-02T14:20:00Z', featured:false, views:5390,
+      content:'<p>Majelis nasional Komisi Yudisial mengumumkan hasil pemeriksaan sejumlah laporan etik terhadap hakim pada pengadilan tingkat pertama. Salah satu hakim dinyatakan terbukti melanggar kode etik dan tata laku hakim.</p><p>Sebagai konsekuensinya, Komisi Yudisial merekomendasikan pemberhentian sementara kepada hakim bersangkutan selama proses hukum berjalan, sesuai kewenangan yang dimiliki lembaga tersebut.</p><p>Dalam keterangan resminya, KY menegaskan seluruh proses pemeriksaan telah mengikuti asas-asas peradilan yang adil, termasuk hak pembelaan bagi pihak yang dilaporkan.</p>' },
+
+    { id:6, slug:'pn-putus-sengketa-tanah-warisan', title:'PN Putus Perkara Sengketa Tanah Warisan Setelah Bersidang Empat Tahun', summary:'Majelis hakim mengabulkan gugatan ahli waris dan membatalkan sejumlah akta jual beli atas tanah warisan yang diperoleh secara tidak sah.', category:'Perdata', author:'Bimo Ardiansyah', image_url:'https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&w=800', published_at:'2026-12-01T11:45:00Z', featured:false, views:3180,
+      content:'<p>Setelah proses persidangan berjalan lebih dari empat tahun, Pengadilan Negeri akhirnya membacakan putusan atas perkara sengketa tanah warisan yang melibatkan puluhan ahli waris dan pihak ketiga.</p><p>Majelis hakim dalam amar putusannya mengabulkan gugatan ahli waris pemohon dan menyatakan sejumlah akta jual beli atas objek sengketa batal demi hukum karena diperoleh tanpa persetujuan seluruh ahli waris.</p><p>Majelis juga memerintahkan para termohon untuk menyerahkan kembali penggunaan tanah serta membayar ganti rugi materiil sesuai nilai asesmen bukti persidangan.</p>' },
+
+    { id:7, slug:'bongkar-pencucian-uang-kripto', title:'Penyidik Bongkar Praktik Pencucian Uang Melalui Aset Kripto', summary:'Penyidik mengungkap pola baru pencucian uang menggunakan mata uang kripto dan menetapkan sejumlah tersangka dengan nilai transaksi ratusan miliar rupiah.', category:'Pidana', author:'Rini Kartika', image_url:'https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&w=800', published_at:'2026-11-29T13:10:00Z', featured:true, views:6670,
+      content:'<p>Penyidik resmi menetapkan sejumlah orang sebagai tersangka dalam pengungkapan kasus pencucian uang melalui transaksi mata uang kripto dengan nilai mencapai ratusan miliar rupiah.</p><p>Dari hasil penyidikan, dugaan pelaku memindahkan hasil tindak pidana asal ke berbagai dompet digital lalu mengonversinya melalui bursa tanpa melalui sistem keuangan resmi agar tidak terlacak.</p><p>Pihak berwenang menegaskan pemanfaatan teknologi tidak menghapus tanggung jawab pidana. Kolaborasi internasional dijalin untuk menelusuri aliran aset lintas negara.</p>' },
+
+    { id:8, slug:'merger-ritel-lolos-kppu', title:'Merger Dua Raksasa Ritel Lolos Penilaian KPPU dengan Syarat', summary:'KPPU menyatakan rencana penggabungan dua perusahaan ritel terbesar tidak menimbulkan efek monopolistik dengan sejumlah syarat tertentu.', category:'Bisnis', author:'Ahmad Fauzan', image_url:'https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg?auto=compress&w=800', published_at:'2026-11-28T16:00:00Z', featured:false, views:2950,
+      content:'<p>Komisi Pengawas Persaingan Usaha (KPPU) resmi menyatakan rencana penggabungan usaha dua perusahaan ritel terbesar di tanah air tidak menimbulkan efek monopolistik dan dapat dilanjutkan dengan pemenuhan syarat tertentu.</p><p>Dalam kajian pasarnya, lembaga tersebut menilai persaingan tetap berjalan sehat karena kehadiran pemain daring yang terus bertumbuh menekan struktur pasar.</p><p>Meski demikian, pihak pengawas menetapkan kewajiban pasca-penggabungan berupa transparansi harga, larangan penyalahgunaan posisi dominan, dan pelaporan berkala.</p>' },
+  ],
+
+  opini: [
+    { id:1, slug:'reformasi-peradilan-independensi-akuntabilitas', title:'Reformasi Peradilan: Antara Independensi dan Akuntabilitas', summary:'Independensi kekuasaan kehakiman tidak boleh menjadi tameng dari pertanggungjawaban publik. Keduanya harus berjalan seiring.', author:'Adv. Hendrawan Susilo, S.H., M.H.', author_title:'Advokat & Dosen Hukum Acara', image_url:'https://images.pexels.com/photos/3773489/pexels-photo-3773489.jpeg?auto=compress&w=800', published_at:'2026-12-03T09:00:00Z', featured:true,
+      content:'<p>Diskursus tentang independensi kekuasaan kehakiman sering kali berhenti pada slogan bahwa hakim tidak boleh diintervensi oleh kekuatan politik mana pun. Namun independensi bukan berarti kekebalan terhadap akuntabilitas.</p><p>Independensi hakim bersifat fungsional, bukan personal. Ia melekat pada jabatan demi menjamin imparsialitas, bukan sebagai privilese pribadi untuk menghindari pengawasan.</p><p>Maka, mekanisme pengawasan etik seperti yang dijalankan Komisi Yudisial justru menjadi pilar penopang independensi itu sendiri. Tanpa akuntabilitas, independensi akan menjelma menjadi arogansi kelembagaan.</p><p>Ke depan, kita memerlukan kerangka pengawasan yang lebih transparan, terukur, dan berbasis standar internasional, tanpa mengorbankan prinsip dasar pemisahan kekuasaan.</p>' },
+
+    { id:2, slug:'kebebasan-berekspresi-ruang-digital', title:'Kebebasan Berekspresi di Ruang Digital: Antara Hak dan Tanggung Jawab', summary:'Kebebasan berekspresi dilindungi konstitusi, namun ia bukan hak absolut. Batas-batasnya justru menjaga ruang publik digital tetap sehat.', author:'Dr. Maya Puspita, S.H., M.H.', author_title:'Akademisi Hukum Tata Negara', image_url:'https://images.pexels.com/photos/1589526/pexels-photo-1589526.jpeg?auto=compress&w=800', published_at:'2026-11-30T08:00:00Z', featured:false,
+      content:'<p>Pasal 28E ayat (2) UUD 1945 menjamin setiap orang berhak atas kebebasan menyatakan pikiran, baik lisan maupun tulisan. Namun, Pasal 28J ayat (2) memberikan batasan yang dapat ditetapkan dengan undang-undang.</p><p>Di ruang digital, batas-batas ini menjadi lebih rumit karena sifatnya yang lintas yurisdiksi dan anonim. Di sinilah pentingnya literasi digital sebagai instrumen pendamping penegakan hukum.</p><p>Kriminalisasi berlebihan terhadap ekspresi digital berpotensi menciptakan chilling effect. Sebaliknya, pembiaran terhadap ujaran kebencian juga merusak ekosistem deliberasi publik.</p>' },
+
+    { id:3, slug:'menakar-efektivitas-sanksi-uu-pdp', title:'Menakar Efektivitas Sanksi Administratif dalam UU Perlindungan Data Pribadi', summary:'Sanksi administratif yang tinggi tidak akan efektif tanpa pengawasan aktif dan kelembagaan pengawas yang independen.', author:'Ahmad Rizky Fauzan, S.H., LL.M.', author_title:'Peneliti Kebijakan Digital', image_url:'https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&w=800', published_at:'2026-11-27T10:00:00Z', featured:false,
+      content:'<p>Undang-Undang Perlindungan Data Pribadi memuat sejumlah sanksi administratif, mulai dari teguran hingga denda sebesar dua persen dari pendapatan tahunan. Namun, pertanyaannya: seberapa efektif?</p><p>Sejarah penegakan hukum perlindungan data di berbagai yurisdiksi menunjukkan bahwa tingginya nominal denda tidak otomatis menurunkan tingkat pelanggaran. Faktor kunci adalah konsistensi pengawasan dan kepastian penegakan.</p><p>Selain itu, keberadaan lembaga pengawas yang independen menjadi prasyarat. Tanpa independensi kelembagaan, pengawasan berisiko menjadi formalitas administratif.</p>' },
+
+    { id:4, slug:'omnibus-law-kepastian-investasi', title:'Omnibus Law dan Kepastian Hukum Investasi: Sebuah Refleksi', summary:'Regulasi yang stabil lebih berharga daripada insentif fiskal semata bagi investor jangka panjang.', author:'Bayu Pratama, S.H., M.Kn.', author_title:'Konsultan Hukum Korporasi', image_url:'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&w=800', published_at:'2026-11-25T14:00:00Z', featured:false,
+      content:'<p>Filosofi omnibus law adalah menyederhanakan regulasi yang tumpang tindih. Namun, penyederhanaan tidak boleh mengorbankan kedalaman substansi dan partisipasi publik.</p><p>Bagi investor jangka panjang, kepastian hukum jauh lebih berharga daripada insentif fiskal jangka pendek. Stabilitas regulasi menciptakan iklim usaha yang dapat diprediksi.</p><p>Perubahan aturan di tengah jalan justru menciptakan risiko regulasi yang pada akhirnya menaikkan biaya modal.</p>' },
+  ],
+
+  putusan: [
+    { id:1, slug:'putusan-ma-1234-k-pid-2025', title:'Putusan MA No. 1234 K/Pid/2025 — Kasasi Perkara Korupsi', summary:'Mahkamah Agung menolak kasasi terdakwa dan menguatkan putusan pengadilan tingkat pertama dalam perkara dugaan korupsi pengadaan barang.', nomor_perkara:'1234 K/Pid/2025', pengadilan:'Mahkamah Agung RI', tanggal_putusan:'2026-11-20', amar:'Menolak permohonan kasasi terdakwa', image_url:'https://images.pexels.com/photos/5327471/pexels-photo-5327471.jpeg?auto=compress&w=800', featured:true,
+      content:'<p>Mahkamah Agung dalam putusan kasasi Nomor 1234 K/Pid/2025 menolak permohonan kasasi yang diajukan oleh terdakwa dalam perkara tindak pidana korupsi pengadaan barang dan jasa.</p><p>Majelis hakim agung berpendapat bahwa judex facti telah tepat menerapkan hukum dan tidak terdapat kekhilafan atau kekeliruan dalam penerapan hukum acara maupun hukum materiil.</p><p>Putusan ini menguatkan putusan pengadilan tingkat pertama yang menjatuhkan pidana penjara selama 8 tahun dan denda sebesar Rp500 juta subsidiair 3 bulan kurungan.</p><p>Selain itu, terdakwa juga diwajibkan membayar uang pengganti sebesar Rp2,3 miliar.</p>' },
+
+    { id:2, slug:'putusan-mk-45-puu-2024', title:'Putusan MK No. 45/PUU-XXII/2024 — Uji Materiil UU Cipta Kerja', summary:'Mahkamah Konstitusi memutus sebagian permohonan pemohon dikabulkan dan sebagian lainnya ditolak dalam perkara pengujian undang-undang.', nomor_perkara:'45/PUU-XXII/2024', pengadilan:'Mahkamah Konstitusi RI', tanggal_putusan:'2026-11-15', amar:'Mengabulkan sebagian permohonan pemohon', image_url:'https://images.pexels.com/photos/1118868/pexels-photo-1118868.jpeg?auto=compress&w=800', featured:false,
+      content:'<p>Mahkamah Konstitusi membacakan putusan atas permohonan pengujian materiil Undang-Undang Cipta Kerja terhadap UUD 1945 dengan nomor register 45/PUU-XXII/2024.</p><p>Dalam amar putusannya, majelis hakim konstitusi mengabulkan sebagian permohonan pemohon terkait beberapa pasal yang dinilai bertentangan dengan prinsip kepastian hukum dan perlindungan hak-hak konstitusional warga negara.</p><p>Terhadap pasal-pasal yang dinyatakan inkonstitusional bersyarat, pembentuk undang-undang diberikan tenggat waktu untuk melakukan perbaikan.</p>' },
+
+    { id:3, slug:'putusan-pn-jakpus-sengketa-kontrak', title:'Putusan PN Jakarta Pusat — Sengketa Kontrak Kerja Sama Proyek', summary:'Pengadilan Negeri Jakarta Pusat mengabulkan gugatan penggugat dan menyatakan tergugat wanprestasi atas perjanjian kerja sama proyek konstruksi.', nomor_perkara:'245/Pdt.G/2025/PN Jkt.Pst', pengadilan:'Pengadilan Negeri Jakarta Pusat', tanggal_putusan:'2026-11-10', amar:'Mengabulkan gugatan penggugat untuk sebagian', image_url:'https://images.pexels.com/photos/4427430/pexels-photo-4427430.jpeg?auto=compress&w=800', featured:false,
+      content:'<p>Majelis hakim Pengadilan Negeri Jakarta Pusat memutus perkara sengketa kontrak kerja sama proyek konstruksi antara PT Penggugat sebagai pemilik proyek dan PT Tergugat sebagai pelaksana.</p><p>Dalam pertimbangannya, majelis menilai tergugat terbukti melakukan wanprestasi berupa keterlambatan penyelesaian pekerjaan melebihi tenggat yang disepakati dalam perjanjian.</p><p>Majelis menghukum tergugat untuk membayar ganti rugi materiil sebesar Rp4,8 miliar ditambah bunga moratoir sebesar 6 persen per tahun sejak gugatan didaftarkan.</p>' },
+
+    { id:4, slug:'putusan-ma-sengketa-waris-2025', title:'Putusan MA — Sengketa Warisan Tanah Keluarga', summary:'Mahkamah Agung menolak kasasi dan menguatkan putusan pengadilan tinggi terkait pembatalan akta jual beli tanah warisan.', nomor_perkara:'876 K/PDT/2025', pengadilan:'Mahkamah Agung RI', tanggal_putusan:'2026-11-05', amar:'Menolak permohonan kasasi', image_url:'https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&w=800', featured:false,
+      content:'<p>Mahkamah Agung menolak permohonan kasasi yang diajukan oleh para termohon kasasi dalam sengketa warisan tanah keluarga yang telah berlangsung sejak tahun 2018.</p><p>Dalam pertimbangan hukumnya, majelis hakim agung menegaskan bahwa jual beli objek sengketa yang dilakukan tanpa persetujuan seluruh ahli waris adalah batal demi hukum.</p><p>Putusan ini menguatkan putusan Pengadilan Tinggi yang sebelumnya telah membatalkan akta jual beli dan memerintahkan pengembalian objek sengketa kepada ahli waris yang berhak.</p>' },
+  ],
+
+  analisa: [
+    { id:1, slug:'implikasi-putusan-uji-materiil-investasi', title:'Implikasi Putusan Uji Materiil terhadap Kepastian Hukum Investasi', summary:'Putusan pengujian undang-undang menimbulkan dilema antara supremasi konstitusi dan kepastian hukum bagi pelaku usaha.', author:'Prof. Hendra Wijaya, S.H., M.H.', author_title:'Guru Besar Hukum Tata Negara', bidang:'Hukum Tata Negara', referensi:['Putusan MK No. 45/PUU-XXII/2024','UU No. 6 Tahun 2023'], image_url:'https://images.pexels.com/photos/3773489/pexels-photo-3773489.jpeg?auto=compress&w=800', published_at:'2026-11-30T07:00:00Z', featured:true,
+      content:'<p>Putusan pengujian materiil undang-undang di sektor investasi yang baru saja dibacakan menimbulkan perdebatan sengit di kalangan akademisi dan praktisi hukum bisnis. Di satu sisi, putusan tersebut menegaskan supremasi konstitusi; di sisi lain, muncul kekhawatiran terhadap kepastian hukum.</p><p>Para investor menyatakan perubahan aturan di tengah jalan berpotensi menimbulkan risiko ketidakpastian kontraktual, terutama bagi perjanjian jangka panjang yang telah mengacu pada aturan lama.</p><blockquote>"Kaidah konstitusional yang baik menuntut transisi hukum yang terukur, bukan pemutusan seketika," jelas seorang guru besar hukum tata negara.</blockquote><p>Sejumlah rekomendasi yang muncul antara lain penerapan klausul grandfathering, penyusunan aturan pelaksana segera setelah putusan, serta dialog berkelanjutan antara regulator dan pelaku usaha.</p>' },
+
+    { id:2, slug:'anatomi-tindak-pidana-pencucian-uang-digital', title:'Anatomi Tindak Pidana Pencucian Uang di Era Digital', summary:'Pola pencucian uang terus bermutasi mengikuti perkembangan teknologi. Regulator dan penegak hukum dituntut adaptif.', author:'Dr. Ratna Sari Dewi, S.H., M.H.', author_title:'Pakar Hukum Pidana Ekonomi', bidang:'Hukum Pidana', referensi:['UU No. 8 Tahun 2010','Fatf Recommendations 2023'], image_url:'https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&w=800', published_at:'2026-11-28T10:00:00Z', featured:false,
+      content:'<p>Tindak pidana pencucian uang (TPPU) telah lama diakui sebagai kejahatan yang bersifat follow-up crime — yakni bergantung pada adanya tindak pidana asal. Namun, kompleksitasnya kini meningkat drastis seiring digitalisasi sistem keuangan.</p><p>Pemanfaatan aset kripto, dompet digital, dan bursa terdesentralisasi menghadirkan tantangan baru bagi rezim anti-pencucian uang. Anonimitas transaksi dan lintas yurisdiksi menyulitkan penelusuran aliran dana.</p><p>Oleh karena itu, penguatan kerja sama internasional, peningkatan kapasitas PPATK, dan adopsi standar FATF menjadi keniscayaan.</p>' },
+
+    { id:3, slug:'kedudukan-hukum-perjanjian-elektronik', title:'Kedudukan Hukum Perjanjian Elektronik dalam Sistem Hukum Indonesia', summary:'Perjanjian elektronik memiliki kekuatan hukum yang setara dengan perjanjian konvensional, dengan sejumlah syarat sah yang harus dipenuhi.', author:'Dimas Aditya, S.H., M.Kn.', author_title:'Praktisi Hukum Transaksi Elektronik', bidang:'Hukum Perdata', referensi:['UU ITE','KUHPerdata Pasal 1320'], image_url:'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&w=800', published_at:'2026-11-24T09:30:00Z', featured:false,
+      content:'<p>Perkembangan teknologi informasi telah mengubah lanskap transaksi bisnis secara fundamental. Perjanjian yang dahulu dibuat di atas kertas kini dapat dilakukan secara elektronik.</p><p>Pasal 1320 KUHPerdata menetapkan empat syarat sah perjanjian: sepakat, cakap, suatu hal tertentu, dan causa yang halal. UU ITE secara tegas mengakui tanda tangan elektronik sebagai alat bukti yang sah.</p><p>Namun, dalam praktiknya masih terdapat tantangan terkait pembuktian keaslian dokumen elektronik, khususnya dalam sengketa yang berujung ke pengadilan.</p>' },
+
+    { id:4, slug:'restorative-justice-pembaruan-hukum-pidana', title:'Restorative Justice dalam Pembaruan Hukum Pidana Indonesia', summary:'KUHP baru membuka ruang yang lebih luas bagi penerapan keadilan restoratif, namun implementasinya memerlukan pedoman yang jelas.', author:'Prof. Sri Wahyuni, S.H., M.H.', author_title:'Guru Besar Hukum Pidana', bidang:'Hukum Pidana', referensi:['UU No. 1 Tahun 2023 (KUHP Baru)'], image_url:'https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&w=800', published_at:'2026-11-20T11:00:00Z', featured:false,
+      content:'<p>Keadilan restoratif (restorative justice) adalah paradigma yang memandang kejahatan bukan sekadar pelanggaran terhadap negara, melainkan juga pelanggaran terhadap relasi antarindividu dalam masyarakat.</p><p>KUHP baru (UU No. 1 Tahun 2023) memberikan pengakuan yang lebih eksplisit terhadap pendekatan ini, khususnya untuk tindak pidana ringan dan delik aduan.</p><p>Namun, efektivitas penerapannya akan sangat bergantung pada pedoman yang jelas, kapasitas aparat penegak hukum, dan penerimaan masyarakat.</p>' },
+  ],
+
+  lembaga: [
+    { id:1, slug:'mahkamah-agung-ri', title:'Mahkamah Agung Republik Indonesia', summary:'Lembaga tinggi negara pemegang kekuasaan kehakiman bersama badan peradilan di bawahnya.', jenis:'Mahkamah Agung', alamat:'Jl. Medan Merdeka Utara No. 9-13, Jakarta Pusat 10110', website_url:'https://www.mahkamahagung.go.id', telepon:'021-3843348', image_url:'https://images.pexels.com/photos/5669602/pexels-photo-5669602.jpeg?auto=compress&w=800', featured:true,
+      content:'<p>Mahkamah Agung Republik Indonesia adalah lembaga tinggi negara yang memegang kekuasaan kehakiman bersama-sama dengan badan peradilan yang berada di bawahnya dalam lingkungan peradilan umum, peradilan agama, peradilan militer, dan peradilan tata usaha negara.</p><p>MA berwenang mengadili pada tingkat kasasi, menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang, dan mempunyai kewenangan lainnya yang diberikan oleh undang-undang.</p><p>Selain fungsi yudisial, MA juga menjalankan fungsi pengawasan, mengatur, dan administratif terhadap badan peradilan di bawahnya.</p>' },
+
+    { id:2, slug:'komisi-yudisial', title:'Komisi Yudisial Republik Indonesia', summary:'Lembaga negara yang berwenang mengusulkan pengangkatan hakim agung dan menjaga kehormatan hakim.', jenis:'Lembaga Negara', alamat:'Jl. Kramat Raya No. 57, Jakarta Pusat', website_url:'https://komisiyudisial.go.id', telepon:'021-3906263', image_url:'https://images.pexels.com/photos/1118868/pexels-photo-1118868.jpeg?auto=compress&w=800', featured:true,
+      content:'<p>Komisi Yudisial adalah lembaga negara yang bersifat mandiri dan berwenang mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan, keluhuran martabat, dan perilaku hakim.</p><p>Dalam menjalankan tugasnya, KY menerima laporan masyarakat terkait dugaan pelanggaran Kode Etik dan Pedoman Perilaku Hakim (KEPPH), melakukan pemeriksaan, dan merekomendasikan sanksi kepada Mahkamah Agung.</p><p>KY juga berperan dalam proses seleksi calon hakim agung dan melakukan penelitian terhadap putusan-putusan penting.</p>' },
+
+    { id:3, slug:'komisi-pemberantasan-korupsi', title:'Komisi Pemberantasan Korupsi', summary:'Lembaga negara independen yang bertugas memberantas tindak pidana korupsi secara profesional dan berkelanjutan.', jenis:'Lembaga Negara', alamat:'Jl. Kuningan Persada Kav. 4, Jakarta Selatan 12950', website_url:'https://www.kpk.go.id', telepon:'021-25578300', image_url:'https://images.pexels.com/photos/5327471/pexels-photo-5327471.jpeg?auto=compress&w=800', featured:true,
+      content:'<p>Komisi Pemberantasan Korupsi (KPK) adalah lembaga negara yang dalam melaksanakan tugas dan wewenangnya bersifat independen dan bebas dari pengaruh kekuasaan mana pun.</p><p>KPK memiliki tugas koordinasi, supervisi, monitoring, penyelidikan, penyidikan, penuntutan, serta pencegahan tindak pidana korupsi.</p><p>Selain penindakan, KPK juga menjalankan fungsi pencegahan melalui pendidikan antikorupsi dan perbaikan sistem.</p>' },
+
+    { id:4, slug:'kejaksaan-agung-ri', title:'Kejaksaan Agung Republik Indonesia', summary:'Lembaga pemerintah yang melaksanakan kekuasaan negara di bidang penuntutan.', jenis:'Lembaga Pemerintah', alamat:'Jl. Sultan Hasanuddin No. 1, Kebayoran Baru, Jakarta Selatan', website_url:'https://www.kejaksaan.go.id', telepon:'021-7221269', image_url:'https://images.pexels.com/photos/1550337/pexels-photo-1550337.jpeg?auto=compress&w=800', featured:true,
+      content:'<p>Kejaksaan Republik Indonesia adalah lembaga pemerintah yang melaksanakan kekuasaan negara di bidang penuntutan serta kewenangan lain berdasarkan undang-undang.</p><p>Kejaksaan berkedudukan sebagai lembaga pemerintahan yang bebas dari pengaruh kekuasaan pihak mana pun.</p><p>Kejaksaan memiliki peran strategis dalam penegakan hukum pidana, perdata, dan tata usaha negara, serta turut serta dalam upaya pencegahan korupsi.</p>' },
+
+    { id:5, slug:'mahkamah-konstitusi-ri', title:'Mahkamah Konstitusi Republik Indonesia', summary:'Lembaga tinggi negara yang berwenang mengadili pada tingkat pertama dan terakhir untuk menguji undang-undang terhadap UUD 1945.', jenis:'Mahkamah Konstitusi', alamat:'Jl. Medan Merdeka Barat No. 6, Jakarta Pusat 10110', website_url:'https://www.mkri.id', telepon:'021-23529000', image_url:'https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&w=800', featured:false,
+      content:'<p>Mahkamah Konstitusi adalah lembaga negara yang menjalankan kekuasaan kehakiman yang merdeka untuk menyelenggarakan peradilan guna menegakkan konstitusi dan hukum.</p><p>MK berwenang mengadili pada tingkat pertama dan terakhir untuk menguji undang-undang terhadap UUD 1945, memutus sengketa kewenangan lembaga negara, memutus pembubaran partai politik, memutus perselisihan hasil pemilu, dan memutus impeachment Presiden/Wakil Presiden.</p><p>Putusan MK bersifat final dan mengikat.</p>' },
+
+    { id:6, slug:'ombudsman-ri', title:'Ombudsman Republik Indonesia', summary:'Lembaga negara yang berwenang mengawasi penyelenggaraan pelayanan publik.', jenis:'Lembaga Negara', alamat:'Jl. HR Rasuna Said Kav. C-19, Jakarta Selatan', website_url:'https://ombudsman.go.id', telepon:'021-22511500', image_url:'https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg?auto=compress&w=800', featured:false,
+      content:'<p>Ombudsman Republik Indonesia adalah lembaga negara yang mempunyai kewenangan mengawasi penyelenggaraan pelayanan publik baik yang diselenggarakan oleh penyelenggara negara dan pemerintahan.</p><p>Ombudsman menerima laporan masyarakat terkait dugaan maladministrasi dalam pelayanan publik, melakukan investigasi, dan memberikan rekomendasi perbaikan.</p>' },
+  ],
+
+  konsultasi: [
+    { id:1, slug:'prosedur-gugatan-sederhana-utang', title:'Bagaimana prosedur gugatan sederhana untuk sengketa utang?', summary:'Gugatan sederhana diperuntukkan bagi sengketa perdata dengan nilai maksimal Rp500 juta dan diselesaikan dalam waktu 25 hari kerja.', penanya:'Andi dari Bandung', narasumber:'Adv. Budi Santoso, S.H., M.H.', kategori:'Perdata', image_url:'https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&w=800', published_at:'2026-12-01T10:00:00Z', featured:false,
+      content:'<p>Gugatan sederhana (small claim court) adalah mekanisme penyelesaian sengketa perdata dengan nilai gugatan materiil paling banyak Rp500.000.000 yang diselesaikan dengan prosedur dan pembuktian sederhana.</p><p>Prosedurnya dimulai dengan pendaftaran gugatan di pengadilan negeri yang berwenang, kemudian majelis hakim menetapkan hari sidang dalam waktu paling lama 3 hari kerja setelah pendaftaran.</p><p>Penyelesaian gugatan sederhana dilakukan paling lama 25 hari kerja sejak sidang pertama. Upaya hukum yang tersedia hanya keberatan, dan tidak tersedia banding maupun kasasi.</p><p>Pastikan Anda memenuhi syarat formil dan materiil, termasuk identitas para pihak yang jelas, dan tidak termasuk sengketa yang dikecualikan oleh Perma No. 2 Tahun 2015 sebagaimana diubah dengan Perma No. 4 Tahun 2019.</p>' },
+
+    { id:2, slug:'hak-pekerja-jika-perusahaan-pailit', title:'Apa hak pekerja jika perusahaan tempat saya bekerja dinyatakan pailit?', summary:'Pekerja memiliki kedudukan sebagai kreditor preferen untuk upah yang belum dibayar dalam proses kepailitan.', penanya:'Sari dari Surabaya', narasumber:'Adv. Lestari Ningsih, S.H.', kategori:'Bisnis', image_url:'https://images.pexels.com/photos/4427430/pexels-photo-4427430.jpeg?auto=compress&w=800', published_at:'2026-11-28T09:00:00Z', featured:false,
+      content:'<p>Dalam hal perusahaan dinyatakan pailit, hak pekerja atas upah yang belum dibayar memiliki kedudukan sebagai kreditor preferen berdasarkan Pasal 95 UU Ketenagakerjaan dan UU Kepailitan.</p><p>Upah pekerja yang belum dibayar didahulukan pembayarannya atas kreditor konkuren lainnya, namun tetap berada di bawah kreditor separatis (pemegang jaminan kebendaan) dan biaya kepailitan.</p><p>Pekerja dapat mengajukan klaim ke kurator dengan menyertakan bukti-bukti hubungan kerja dan tunggakan upah. Kurator akan melakukan verifikasi dan pencocokan piutang.</p><p>Selain upah, pekerja juga berhak atas hak-hak lain seperti uang pesangon dan uang penghargaan masa kerja sesuai ketentuan yang berlaku.</p>' },
+
+    { id:3, slug:'menuntut-wanprestasi-kontrak', title:'Bisakah saya menuntut wanprestasi karena kontrak tidak ditepati?', summary:'Wanprestasi dapat dituntut jika terbukti adanya perjanjian yang sah dan pihak lain tidak memenuhi kewajibannya.', penanya:'Rudi dari Jakarta', narasumber:'Adv. Michael Tanoto, S.H., M.Kn.', kategori:'Perdata', image_url:'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&w=800', published_at:'2026-11-25T14:00:00Z', featured:false,
+      content:'<p>Wanprestasi adalah keadaan di mana salah satu pihak tidak memenuhi kewajiban sebagaimana yang telah disepakati dalam perjanjian. Ada empat bentuk wanprestasi: tidak melakukan sama sekali, melakukan tetapi terlambat, melakukan tetapi tidak sebagaimana mestinya, dan melakukan yang dilarang.</p><p>Untuk menuntut wanprestasi, Anda harus membuktikan adanya perjanjian yang sah, adanya kewajiban yang tidak dipenuhi, dan adanya kerugian yang timbul akibat kelalaian tersebut.</p><p>Sebelum mengajukan gugatan, disarankan untuk mengirimkan somasi (somasi pertama dan kedua) sebagai peringatan tertulis kepada pihak yang lalai.</p><p>Tuntutan yang dapat diajukan meliputi pemenuhan perjanjian, pembatalan perjanjian dengan ganti rugi, atau ganti rugi saja.</p>' },
+
+    { id:4, slug:'lapor-dugaan-korupsi-instansi', title:'Bagaimana cara melaporkan dugaan korupsi di instansi pemerintah?', summary:'Masyarakat dapat melaporkan dugaan korupsi ke KPK, Kejaksaan, atau Inspektorat dengan menyertakan bukti yang memadai.', penanya:'Hendra dari Yogyakarta', narasumber:'Adv. Ratna Dewi, S.H.', kategori:'Korupsi', image_url:'https://images.pexels.com/photos/5327471/pexels-photo-5327471.jpeg?auto=compress&w=800', published_at:'2026-11-22T08:00:00Z', featured:false,
+      content:'<p>Pelaporan dugaan tindak pidana korupsi dapat disampaikan ke beberapa instansi: Komisi Pemberantasan Korupsi (KPK), Kejaksaan Agung/Kejaksaan Tinggi/Kejaksaan Negeri, atau Inspektorat di lingkungan instansi terkait.</p><p>Laporan sebaiknya dilengkapi dengan identitas pelapor, identitas terlapor, uraian peristiwa yang jelas, dan bukti pendukung seperti dokumen, foto, atau keterangan saksi.</p><p>Pelapor dilindungi oleh undang-undang, khususnya UU No. 31 Tahun 2014 tentang Perlindungan Saksi dan Korban. Identitas pelapor dirahasiakan dan dapat diberikan perlindungan hukum.</p><p>Pelaporan dapat dilakukan secara langsung, melalui surat, atau melalui kanal online yang disediakan masing-masing instansi.</p>' },
+  ],
+};
+
+let DATA_CACHE = null;
+let DATA_PROMISE = null;
+
+// ================= PENGAMBILAN DATA =================
+async function getData() {
+  if (DATA_CACHE) return DATA_CACHE;
+  if (DATA_PROMISE) return DATA_PROMISE;
+  DATA_PROMISE = (async () => {
+    try {
+      const res = await fetch('https://lexnews-api.akabonanza-official.workers.dev/api/content', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      if (!json.success || !json.data || !json.data.data) throw new Error('Format API tidak sesuai');
+      const d = json.data.data;
+      DATA_CACHE = {
+        meta: d.meta || {},
+        berita: d.berita || [], opini: d.opini || [], putusan: d.putusan || [],
+        analisa: d.analisa || [], lembaga: d.lembaga || [], konsultasi: d.konsultasi || [],
+      };
+      return DATA_CACHE;
+    } catch (err) {
+      console.warn('[getData] Fallback ke data embedded:', err.message);
+      DATA_CACHE = DATA_FALLBACK;
+      return DATA_CACHE;
+    }
+  })();
+  return DATA_PROMISE;
 }
 
-// ============ RENDER HERO ============
-function renderHero() {
-  const list = filtered();
-  const hero = list.find(a => a.featured) || list[0];
-  const sec = list.filter(a => a !== hero).slice(0, 2);
-  const el = document.getElementById("heroSection");
-  if (!hero) { el.innerHTML = ""; return; }
-  el.innerHTML = `
-  <div class="grid lg:grid-cols-3 gap-6">
-    <article class="lg:col-span-2 group cursor-pointer card-hover relative rounded-2xl overflow-hidden shadow-card bg-ink-900" onclick="openArticle(${hero.id})">
-      <img src="${esc(hero.image)}" alt="${esc(hero.title)}" class="w-full h-72 sm:h-96 object-cover opacity-80 group-hover:opacity-70 group-hover:scale-[1.02] transition duration-500" loading="eager" />
-      <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/50 to-transparent"></div>
-      <div class="absolute bottom-0 p-6 sm:p-8 text-white">
-        <span class="inline-block bg-gold-500 text-ink-950 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">${CAT_LABEL[hero.category]}</span>
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-tight mb-3 group-hover:text-gold-300 transition">${esc(hero.title)}</h2>
-        <p class="text-slate-300 text-sm sm:text-base line-clamp-2 mb-3 max-w-2xl">${esc(hero.excerpt)}</p>
-        <div class="flex items-center gap-4 text-xs text-slate-400">
-          <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-gold-400"></i>${esc(hero.author)}</span>
-          <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-400"></i>${fmtShort(hero.date)}</span>
-          <span class="flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5 text-gold-400"></i>${hero.views.toLocaleString("id-ID")} dibaca</span>
-        </div>
-      </div>
-    </article>
-    <div class="grid gap-6">
-      ${sec.map(a => `
-      <article class="group cursor-pointer card-hover bg-white rounded-2xl overflow-hidden shadow-card flex flex-col sm:flex-row lg:flex-col" onclick="openArticle(${a.id})">
-        <img src="${esc(a.image)}" alt="${esc(a.title)}" class="sm:w-40 lg:w-full lg:h-40 h-32 object-cover" loading="lazy" />
-        <div class="p-5 flex-1">
-          <span class="text-gold-600 text-xs font-bold uppercase tracking-wider">${CAT_LABEL[a.category]}</span>
-          <h3 class="font-serif text-lg font-bold text-ink-900 leading-snug mt-1.5 mb-2 line-clamp-2 group-hover:text-gold-600 transition">${esc(a.title)}</h3>
-          <p class="text-xs text-slate-500 flex items-center gap-3">
-            <span class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3"></i>${esc(a.author)}</span>
-            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i>${fmtShort(a.date)}</span>
-          </p>
-        </div>
-      </article>`).join("")}
-    </div>
-  </div>`;
+// ================= HELPERS =================
+function formatTanggal(iso, opts = {}) {
+  if (!iso) return '-';
+  try { return new Date(iso).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric', ...opts }); }
+  catch { return '-'; }
+}
+function formatTanggalWaktu(iso) { return formatTanggal(iso, { hour:'2-digit', minute:'2-digit' }); }
+
+function sanitizeHTML(html) {
+  if (!html) return '';
+  return window.DOMPurify
+    ? window.DOMPurify.sanitize(html, { ADD_TAGS:['iframe'], ADD_ATTR:['target','allowfullscreen','frameborder'] })
+    : String(html);
 }
 
-// ============ RENDER GRID ============
-function renderGrid() {
-  const list = filtered().filter(a => !(activeCategory === "Semua" && !searchQuery && a.featured));
-  const hero = filtered()[0];
-  const grid = list.filter(a => a !== hero || activeCategory !== "Semua" || searchQuery);
-  const el = document.getElementById("newsGrid");
-  document.getElementById("emptyState").classList.toggle("hidden", list.length > 0);
-  document.getElementById("resultCount").textContent = `${list.length} artikel`;
-  document.getElementById("sectionTitle").textContent =
-    searchQuery ? `Hasil pencarian "${searchQuery}"` : (activeCategory === "Semua" ? "Berita Terkini" : CAT_LABEL[activeCategory] || activeCategory);
-  el.innerHTML = grid.map((a, i) => `
-  <article class="group cursor-pointer card-hover bg-white rounded-2xl overflow-hidden shadow-card flex flex-col fade-up" style="animation-delay:${i * 60}ms" onclick="openArticle(${a.id})">
-    <div class="relative overflow-hidden">
-      <img src="${esc(a.image)}" alt="${esc(a.title)}" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-      <span class="absolute top-3 left-3 bg-ink-950/80 backdrop-blur text-gold-400 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">${CAT_LABEL[a.category]}</span>
-    </div>
-    <div class="p-5 flex flex-col flex-1">
-      <h3 class="font-serif text-lg font-bold text-ink-900 leading-snug mb-2 line-clamp-3 group-hover:text-gold-600 transition">${esc(a.title)}</h3>
-      <p class="text-sm text-slate-600 line-clamp-2 mb-4 flex-1">${esc(a.excerpt)}</p>
-      <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
-        <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-gold-600"></i>${esc(a.author)}</span>
-        <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-600"></i>${fmtShort(a.date)}</span>
-      </div>
-    </div>
-  </article>`).join("");
+// ================= "BACA JUGA" OTOMATIS =================
+function injectReadAlso(htmlContent, allData, currentItem) {
+  if (!htmlContent) return '';
+  const pool = [
+    ...(allData.berita || []).map(x => ({...x, _type:'berita'})),
+    ...(allData.opini || []).map(x => ({...x, _type:'opini'})),
+    ...(allData.putusan || []).map(x => ({...x, _type:'putusan'})),
+    ...(allData.analisa || []).map(x => ({...x, _type:'analisa'})),
+    ...(allData.lembaga || []).map(x => ({...x, _type:'lembaga'})),
+    ...(allData.konsultasi || []).map(x => ({...x, _type:'konsultasi'})),
+  ].filter(x => x.id !== currentItem.id && x.slug);
+
+  if (pool.length === 0) return htmlContent;
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+
+  const parts = htmlContent.split('</p>');
+  const totalParagraphs = parts.length - 1;
+  if (totalParagraphs < 1) return htmlContent;
+
+  const createBlock = (index) => {
+    if (index >= shuffled.length) return '';
+    const pick = shuffled[index];
+    const title = pick.title || pick.name || 'Artikel Lainnya';
+    const url = `/${pick._type}/${pick.slug}`;
+    return `<div class="my-6 bg-gold-50 rounded-lg border-l-4 border-gold-500 p-4"><span class="text-[10px] font-bold text-gold-700 uppercase tracking-widest block mb-1">Baca Juga</span><a href="${url}" class="text-base md:text-lg font-bold text-ink-900 hover:text-gold-700 leading-snug transition-colors block">${title}</a></div>`;
+  };
+
+  if (totalParagraphs <= 4) return htmlContent + createBlock(0);
+
+  let maxInserts = 1;
+  if (totalParagraphs >= 8 && totalParagraphs <= 11) maxInserts = 2;
+  else if (totalParagraphs >= 12) maxInserts = 3;
+
+  let positions = [];
+  if (maxInserts === 1) positions = [Math.floor(totalParagraphs / 2)];
+  else if (maxInserts === 2) positions = [Math.floor(totalParagraphs/3), Math.floor((totalParagraphs*2)/3)];
+  else positions = [Math.floor(totalParagraphs/4), Math.floor(totalParagraphs/2), Math.floor((totalParagraphs*3)/4)];
+
+  let out = '', poolIdx = 0;
+  for (let i = 0; i < parts.length; i++) {
+    out += parts[i] + '</p>';
+    if (positions.includes(i)) { out += createBlock(poolIdx); poolIdx++; }
+  }
+  return out;
 }
 
-// ============ RENDER SIDEBAR ============
-function renderPopular() {
-  const top = [...ARTICLES].sort((a, b) => b.views - a.views).slice(0, 5);
-  document.getElementById("popularList").innerHTML = top.map((a, i) => `
-  <li class="flex gap-4 cursor-pointer group" onclick="openArticle(${a.id})">
-    <span class="font-serif text-3xl font-bold text-gold-500/60 leading-none group-hover:text-gold-500 transition">${i + 1}</span>
-    <div>
-      <h4 class="text-sm font-semibold leading-snug group-hover:text-gold-400 transition">${esc(a.title)}</h4>
-      <span class="text-xs text-slate-500 flex items-center gap-1 mt-1"><i data-lucide="eye" class="w-3 h-3"></i>${a.views.toLocaleString("id-ID")} dibaca</span>
-    </div>
-  </li>`).join("");
+// ================= ICON =================
+function Icon({ name, className = 'w-5 h-5' }) {
+  useEffect(() => { if (window.lucide) window.lucide.createIcons(); }, [name, className]);
+  return h('i', { 'data-lucide': name, className });
 }
 
-// ============ MODAL ============
-function openArticle(id) {
-  const a = ARTICLES.find(x => x.id === id);
-  if (!a) return;
-  document.getElementById("modalImage").src = a.image;
-  document.getElementById("modalImage").alt = a.title;
-  document.getElementById("modalCategory").textContent = CAT_LABEL[a.category];
-  document.getElementById("modalTitle").textContent = a.title;
-  document.getElementById("modalAuthor").textContent = a.author;
-  document.getElementById("modalDate").textContent = fmtDate(a.date);
-  document.getElementById("modalRead").textContent = readTime(a);
-  document.getElementById("modalBody").innerHTML = a.body.map(p => `<p>${esc(p)}</p>`).join("");
-  const modal = document.getElementById("articleModal");
-  modal.classList.remove("hidden");
-  modal.classList.add("open");
-  document.body.style.overflow = "hidden";
-  lucide.createIcons();
+// ================= ROUTER =================
+function parsePath() {
+  let path = '/';
+  try {
+    path = window.location.pathname || '/';
+    if (window.location.protocol === 'file:') {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash) path = hash;
+    }
+  } catch { path = '/'; }
+  const parts = path.split('/').filter(Boolean);
+  if (parts.length === 0) return { view:'home', slug:null };
+  const first = parts[0];
+  const valid = Object.keys(TYPES);
+  if (!valid.includes(first)) return { view:'home', slug:null };
+  return { view: first, slug: parts[1] || null };
 }
-function closeArticle() {
-  const modal = document.getElementById("articleModal");
-  modal.classList.add("hidden");
-  modal.classList.remove("open");
-  document.body.style.overflow = "";
+
+function navigate(path) {
+  try {
+    if (window.location.protocol === 'file:') { window.location.hash = path; }
+    else { if (window.location.pathname !== path) window.history.pushState({}, '', path); }
+  } catch (e) { console.warn('navigate error', e); }
+  window.scrollTo({ top:0, behavior:'smooth' });
+  window.dispatchEvent(new PopStateEvent('popstate'));
 }
-document.getElementById("modalClose").addEventListener("click", closeArticle);
-document.getElementById("articleModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeArticle(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeArticle(); });
 
-// ============ FILTERS ============
-function setActiveCat(cat) {
-  activeCategory = cat;
-  document.querySelectorAll("#navCategories a").forEach(a => a.classList.toggle("active", a.dataset.cat === cat));
-  renderHero();
-  renderGrid();
-  lucide.createIcons();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+// ================= SHARE BUTTONS =================
+function ShareButtons({ title }) {
+  const url = window.location.href;
+  const enc = encodeURIComponent;
+  return h('div', { className:'flex items-center gap-3 pt-6 mt-6 border-t border-slate-200' },
+    h('span', { className:'text-sm font-semibold text-slate-600 mr-2' }, 'Bagikan:'),
+    h('button', { onClick: () => window.open('https://api.whatsapp.com/send?text=' + enc(title + ' - ' + url), '_blank'),
+      className:'flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#25D366] text-white hover:opacity-90 transition shadow-sm', title:'WhatsApp' },
+      h('svg', { viewBox:'0 0 24 24', fill:'currentColor', className:'w-6 h-6 md:w-7 md:h-7' }, h('path', { d:'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z' }))),
+    h('button', { onClick: () => window.open('https://www.facebook.com/sharer/sharer.php?u=' + enc(url), '_blank'),
+      className:'flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#1877F2] text-white hover:opacity-90 transition shadow-sm', title:'Facebook' },
+      h('svg', { viewBox:'0 0 24 24', fill:'currentColor', className:'w-6 h-6 md:w-7 md:h-7' }, h('path', { d:'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z' }))),
+    h('button', { onClick: () => window.open('https://twitter.com/intent/tweet?text=' + enc(title) + '&url=' + enc(url), '_blank'),
+      className:'flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-xl bg-black text-white hover:opacity-90 transition shadow-sm', title:'X / Twitter' },
+      h(Icon, { name:'twitter', className:'w-5 h-5 md:w-6 md:h-6' })),
+    h('button', { onClick: () => { navigator.clipboard.writeText(url); alert('Link disalin!'); },
+      className:'flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-xl bg-ink-900 text-white hover:bg-ink-800 transition shadow-sm', title:'Salin Link' },
+      h(Icon, { name:'copy', className:'w-5 h-5 md:w-6 md:h-6' }))
+  );
 }
-document.querySelectorAll("#navCategories a").forEach(a =>
-  a.addEventListener("click", e => { e.preventDefault(); setActiveCat(a.dataset.cat); }));
-document.querySelectorAll("[data-footer-cat]").forEach(a =>
-  a.addEventListener("click", e => { e.preventDefault(); setActiveCat(a.dataset.footerCat); }));
 
-function onSearch(v) {
-  searchQuery = v;
-  document.getElementById("searchInput").value = v;
-  document.getElementById("searchInputMobile").value = v;
-  renderHero();
-  renderGrid();
-  lucide.createIcons();
+// ================= HEADER =================
+function Header({ currentRoute, onSearch }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const activeKey = currentRoute.view;
+
+  function submitSearch(e) {
+    if (e.key === 'Enter' && query.trim()) { onSearch(query.trim()); setSearchOpen(false); setQuery(''); }
+  }
+
+  return h('header', { className:'bg-ink-900 text-white sticky top-0 z-50 shadow-lg' },
+    h('div', { className:'max-w-7xl mx-auto px-4' },
+      h('div', { className:'flex items-center justify-between h-16' },
+        h('a', { href:'/', onClick:(e)=>{e.preventDefault(); navigate('/');}, className:'flex items-center gap-3 cursor-pointer group' },
+          h('div', { className:'w-11 h-11 rounded-lg bg-gold-500 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform' },
+            h(Icon, { name:'scale', className:'w-6 h-6 text-ink-950' })),
+          h('div', null,
+            h('h1', { className:'font-serif text-2xl font-bold leading-none text-white' },
+              'Lex', h('span', { className:'text-gold-400' }, 'News')),
+            h('p', { className:'text-[10px] uppercase tracking-[0.25em] text-slate-400 mt-1' }, SITE.tagline)
+          )
+        ),
+        h('nav', { className:'hidden md:flex items-center gap-1' },
+          NAV_ITEMS.map(item =>
+            h('a', { key:item.key, href:item.path,
+              onClick:(e)=>{e.preventDefault(); navigate(item.path);},
+              className:'px-3 py-1.5 rounded-md text-sm font-medium transition-colors ' +
+                (activeKey === item.key ? 'bg-gold-500/20 text-gold-300' : 'text-slate-300 hover:text-white hover:bg-ink-800')
+            }, item.label)
+          )
+        ),
+        h('div', { className:'flex items-center gap-1' },
+          h('button', { onClick:()=>setSearchOpen(!searchOpen), 'aria-label':'Cari',
+            className:'p-2 rounded-md text-slate-300 hover:text-gold-400 hover:bg-ink-800 transition-colors' },
+            h(Icon, { name:'search', className:'w-5 h-5' })),
+          h('button', { onClick:()=>setMobileOpen(!mobileOpen), 'aria-label':'Menu',
+            className:'md:hidden p-2 rounded-md text-slate-300 hover:text-gold-400 hover:bg-ink-800 transition-colors' },
+            h(Icon, { name: mobileOpen ? 'x' : 'menu', className:'w-5 h-5' }))
+        )
+      )
+    ),
+    searchOpen && h('div', { className:'border-t border-ink-800 bg-ink-800 px-4 py-3' },
+      h('div', { className:'max-w-7xl mx-auto' },
+        h('div', { className:'relative' },
+          h(Icon, { name:'search', className:'absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400' }),
+          h('input', { type:'text', autoFocus:true, value:query,
+            onChange:(e)=>setQuery(e.target.value), onKeyDown:submitSearch,
+            placeholder:'Cari berita, putusan, regulasi...',
+            className:'w-full pl-10 pr-4 py-2 rounded-lg bg-ink-900 border border-ink-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-transparent'
+          })
+        )
+      )
+    ),
+    mobileOpen && h('div', { className:'md:hidden border-t border-ink-800 bg-ink-900' },
+      h('div', { className:'px-4 py-3 space-y-1' },
+        NAV_ITEMS.map(item =>
+          h('a', { key:item.key, href:item.path,
+            onClick:(e)=>{e.preventDefault(); navigate(item.path); setMobileOpen(false);},
+            className:'block w-full px-3 py-2 rounded-md text-sm font-medium ' +
+              (activeKey === item.key ? 'bg-gold-500/20 text-gold-300' : 'text-slate-300 hover:bg-ink-800')
+          }, item.label)
+        )
+      )
+    )
+  );
 }
-document.getElementById("searchInput").addEventListener("input", e => onSearch(e.target.value));
-document.getElementById("searchInputMobile").addEventListener("input", e => onSearch(e.target.value));
-document.getElementById("mobileSearchBtn").addEventListener("click", () => {
-  const bar = document.getElementById("mobileSearch");
-  bar.classList.toggle("hidden");
-  if (!bar.classList.contains("hidden")) document.getElementById("searchInputMobile").focus();
-});
 
-// ============ NEWSLETTER ============
-document.getElementById("newsletterForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const msg = document.getElementById("newsletterMsg");
-  msg.textContent = "Terima kasih! Naskah hukum mingguan akan dikirim ke email Anda.";
-  msg.classList.remove("hidden");
-  e.target.reset();
-  setTimeout(() => msg.classList.add("hidden"), 4000);
-});
+// ================= FOOTER =================
+function Footer() {
+  return h('footer', { className:'bg-ink-950 text-slate-400 mt-16' },
+    h('div', { className:'ornament-divider' }),
+    h('div', { className:'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12' },
+      h('div', { className:'grid grid-cols-1 md:grid-cols-4 gap-8' },
+        h('div', { className:'md:col-span-2' },
+          h('div', { className:'flex items-center gap-3 mb-4' },
+            h('div', { className:'w-10 h-10 rounded-lg bg-gold-500 flex items-center justify-center' },
+              h(Icon, { name:'scale', className:'w-5 h-5 text-ink-950' })),
+            h('div', null,
+              h('h4', { className:'font-serif text-xl font-bold text-white' },
+                'Lex', h('span', { className:'text-gold-400' }, 'News')),
+              h('p', { className:'text-xs text-slate-400' }, SITE.tagline)
+            )
+          ),
+          h('p', { className:'text-sm text-slate-400 max-w-md leading-relaxed' },
+            'Portal berita hukum independen yang berkomitmen menghadirkan informasi akurat, berimbang, dan mendalam seputar perundang-undangan, peradilan, dan dinamika hukum di Indonesia.')
+        ),
+        h('div', null,
+          h('h5', { className:'text-sm font-bold text-white mb-4 uppercase tracking-wider' }, 'Rubrikasi'),
+          h('ul', { className:'space-y-2' },
+            NAV_ITEMS.filter(i=>i.key!=='home').map(item =>
+              h('li', { key:item.key },
+                h('a', { href:item.path, onClick:(e)=>{e.preventDefault(); navigate(item.path);},
+                  className:'text-sm text-slate-400 hover:text-gold-400 transition-colors' }, item.label))
+            )
+          )
+        ),
+        h('div', null,
+          h('h5', { className:'text-sm font-bold text-white mb-4 uppercase tracking-wider' }, 'Kontak'),
+          h('ul', { className:'space-y-2 text-sm text-slate-400' },
+            h('li', { className:'flex items-center gap-2' }, h(Icon, { name:'mail', className:'w-4 h-4 text-gold-400' }), 'redaksi@lexnews.id'),
+            h('li', { className:'flex items-center gap-2' }, h(Icon, { name:'map-pin', className:'w-4 h-4 text-gold-400' }), 'Jakarta, Indonesia'),
+            h('li', { className:'flex items-center gap-2' }, h(Icon, { name:'globe', className:'w-4 h-4 text-gold-400' }), SITE.domain)
+          )
+        )
+      ),
+      h('div', { className:'border-t border-ink-800 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-slate-500' },
+        h('p', null, '\u00A9 ' + new Date().getFullYear() + ' ' + SITE.name + '. Semua hak dilindungi.'),
+        h('p', null, 'Berita dalam situs ini bersifat ilustratif untuk keperluan demo.')
+      )
+    )
+  );
+}
 
-// ============ INIT ============
-document.getElementById("todayDate").textContent =
-  new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-renderHero();
-renderGrid();
-renderPopular();
-lucide.createIcons();
+// ================= KARTU =================
+function BeritaCard({ item, variant = 'default', onClick }) {
+  const img = item.image_url || FALLBACK_IMG;
+  const tanggal = formatTanggal(item.published_at);
+
+  if (variant === 'compact') {
+    return h('div', { onClick, className:'group flex gap-3 p-3 rounded-lg bg-white hover:bg-gold-50 cursor-pointer transition-colors border-b border-slate-100 last:border-0' },
+      h('div', { className:'w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden bg-slate-200' },
+        h('img', { src:img, alt:item.title, className:'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', loading:'lazy', onError:(e)=>{e.target.src=FALLBACK_IMG;} })
+      ),
+      h('div', { className:'flex-1 min-w-0' },
+        h('span', { className:'text-[10px] font-semibold text-gold-700 uppercase tracking-wider' }, item.category || 'Berita'),
+        h('h4', { className:'text-sm font-semibold text-ink-900 mt-0.5 line-clamp-2 leading-snug group-hover:text-gold-700 transition-colors' }, item.title),
+        h('div', { className:'flex items-center gap-2 mt-1.5 text-[10px] text-slate-400' }, h('span', null, tanggal))
+      )
+    );
+  }
+
+  if (variant === 'horizontal') {
+    return h('div', { onClick, className:'group flex gap-4 cursor-pointer' },
+      h('div', { className:'w-32 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-slate-200' },
+        h('img', { src:img, alt:item.title, className:'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', loading:'lazy', onError:(e)=>{e.target.src=FALLBACK_IMG;} })
+      ),
+      h('div', { className:'flex-1 min-w-0' },
+        h('span', { className:'text-[10px] font-semibold text-gold-700 uppercase tracking-wider' }, item.category || 'Berita'),
+        h('h3', { className:'text-base font-semibold text-ink-900 mt-1 line-clamp-2 leading-snug group-hover:text-gold-700 transition-colors' }, item.title),
+        h('p', { className:'text-sm text-slate-500 mt-1 line-clamp-2' }, item.summary),
+        h('div', { className:'flex items-center gap-3 mt-2 text-xs text-slate-400' },
+          h('span', { className:'flex items-center gap-1' }, h(Icon, { name:'clock', className:'w-3 h-3' }), tanggal))
+      )
+    );
+  }
+
+  return h('div', { onClick, className:'group bg-white rounded-xl overflow-hidden border border-slate-100 hover:border-gold-200 hover:shadow-lg cursor-pointer transition-all duration-300 card-hover' },
+    h('div', { className:'relative h-48 overflow-hidden bg-slate-200' },
+      h('img', { src:img, alt:item.title, className:'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', loading:'lazy', onError:(e)=>{e.target.src=FALLBACK_IMG;} }),
+      h('div', { className:'absolute top-3 left-3' },
+        h('span', { className:'inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-white shadow-sm ' + (KATEGORI_BERITA_COLORS[item.category] || 'bg-ink-700') }, item.category || 'Berita'))
+    ),
+    h('div', { className:'p-4' },
+      h('h3', { className:'font-serif text-lg font-bold text-ink-900 leading-snug group-hover:text-gold-700 transition-colors line-clamp-2' }, item.title),
+      h('p', { className:'text-sm text-slate-500 mt-2 line-clamp-2 leading-relaxed' }, item.summary),
+      h('div', { className:'flex items-center justify-between mt-4 pt-3 border-t border-slate-100' },
+        h('div', { className:'flex items-center gap-3 text-xs text-slate-400' },
+          h('span', { className:'flex items-center gap-1' }, h(Icon, { name:'clock', className:'w-3 h-3' }), tanggal)),
+        h('span', { className:'flex items-center gap-1 text-xs font-semibold text-gold-700 opacity-0 group-hover:opacity-100 transition-opacity' },
+          'Baca', h(Icon, { name:'arrow-right', className:'w-3 h-3' }))
+      )
+    )
+  );
+}
+
+function OpiniCard({ item, onClick }) {
+  const img = item.image_url || FALLBACK_IMG;
+  return h('div', { onClick, className:'group bg-white rounded-xl overflow-hidden border border-slate-100 hover:border-gold-200 hover:shadow-lg cursor-pointer transition-all card-hover flex' },
+    h('div', { className:'w-32 md:w-40 flex-shrink-0 relative overflow-hidden bg-slate-200' },
+      h('img', { src:img, alt:item.title, className:'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', loading:'lazy', onError:(e)=>{e.target.src=FALLBACK_IMG;} })
+    ),
+    h('div', { className:'p-4 flex-1 min-w-0' },
+      h('span', { className:'text-[10px] font-bold text-gold-700 uppercase tracking-widest' }, 'Opini'),
+      h('h3', { className:'font-serif text-base font-bold text-ink-900 mt-1 leading-snug group-hover:text-gold-700 transition line-clamp-2' }, item.title),
+      h('p', { className:'text-sm text-slate-500 mt-1 line-clamp-2' }, item.summary),
+      h('div', { className:'mt-2 flex items-center gap-2 text-xs text-slate-500' },
+        h(Icon, { name:'pen-line', className:'w-3 h-3 text-gold-600' }),
+        h('span', { className:'font-medium' }, item.author),
+        h('span', { className:'text-slate-300' }, '\u00B7'),
+        h('span', null, formatTanggal(item.published_at))
+      )
+    )
+  );
+}
+
+function PutusanCard({ item, onClick }) {
+  return h('div', { onClick, className:'group bg-white rounded-xl border border-slate-100 hover:border-gold-200 hover:shadow-lg cursor-pointer transition-all p-4 card-hover' },
+    h('div', { className:'flex items-start gap-3' },
+      h('div', { className:'w-12 h-12 rounded-lg bg-ink-900 flex items-center justify-center flex-shrink-0' },
+        h(Icon, { name:'gavel', className:'w-6 h-6 text-gold-400' })),
+      h('div', { className:'flex-1 min-w-0' },
+        h('span', { className:'text-[10px] font-bold text-gold-700 uppercase tracking-widest' }, item.pengadilan || 'Putusan'),
+        h('h3', { className:'font-serif text-base font-bold text-ink-900 mt-1 leading-snug group-hover:text-gold-700 transition line-clamp-2' }, item.title),
+        h('div', { className:'mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500' },
+          h('span', { className:'px-2 py-0.5 rounded bg-ink-50 text-ink-700 font-mono text-[10px]' }, item.nomor_perkara),
+          h('span', { className:'text-slate-300' }, '\u00B7'),
+          h('span', null, formatTanggal(item.tanggal_putusan))
+        )
+      )
+    )
+  );
+}
+
+function AnalisaCard({ item, onClick }) {
+  const img = item.image_url || FALLBACK_IMG;
+  return h('div', { onClick, className:'group bg-white rounded-xl overflow-hidden border border-slate-100 hover:border-gold-200 hover:shadow-lg cursor-pointer transition-all card-hover flex flex-col' },
+    h('div', { className:'relative h-40 overflow-hidden bg-slate-200' },
+      h('img', { src:img, alt:item.title, className:'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', loading:'lazy', onError:(e)=>{e.target.src=FALLBACK_IMG;} }),
+      h('div', { className:'absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent' }),
+      h('span', { className:'absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-ink-950 shadow-sm' }, 'Analisa')
+    ),
+    h('div', { className:'p-4 flex-1 flex flex-col' },
+      h('h3', { className:'font-serif text-base font-bold text-ink-900 leading-snug group-hover:text-gold-700 transition line-clamp-2' }, item.title),
+      h('p', { className:'text-sm text-slate-500 mt-2 line-clamp-2 flex-1' }, item.summary),
+      h('div', { className:'mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500' },
+        h(Icon, { name:'scale', className:'w-3 h-3 text-gold-600' }),
+        h('span', { className:'font-medium truncate' }, item.author)
+      )
+    )
+  );
+}
+
+function LembagaCard({ item, onClick }) {
+  const img = item.image_url || FALLBACK_IMG;
+  return h('div', { onClick, className:'group bg-white rounded-xl overflow-hidden border border-slate-100 hover:border-gold-200 hover:shadow-lg cursor-pointer transition-all card-hover' },
+    h('div', { className:'relative h-48 overflow-hidden bg-slate-200' },
+      h('img', { src:img, alt:item.title, className:'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', loading:'lazy', onError:(e)=>{e.target.src=FALLBACK_IMG;} }),
+      h('div', { className:'absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/30 to-transparent' }),
+      h('div', { className:'absolute bottom-0 left-0 right-0 p-4 text-white' },
+        h('span', { className:'text-[10px] font-bold uppercase tracking-wider text-gold-300' }, item.jenis || 'Lembaga'),
+        h('h3', { className:'font-serif text-lg font-bold leading-tight line-clamp-2 mt-0.5' }, item.title),
+        item.alamat && h('p', { className:'text-xs text-gold-300 mt-1 flex items-center gap-1' },
+          h(Icon, { name:'map-pin', className:'w-3 h-3' }), item.alamat)
+      )
+    )
+  );
+}
+
+function KonsultasiCard({ item, onClick }) {
+  return h('div', { onClick, className:'group bg-white rounded-xl border border-slate-100 hover:border-gold-200 hover:shadow-lg cursor-pointer transition-all p-4 card-hover' },
+    h('div', { className:'flex items-start gap-3' },
+      h('div', { className:'w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center flex-shrink-0' },
+        h(Icon, { name:'message-circle', className:'w-5 h-5 text-gold-700' })),
+      h('div', { className:'flex-1 min-w-0' },
+        h('span', { className:'text-[10px] font-bold text-gold-700 uppercase tracking-widest' }, 'Konsultasi'),
+        h('h3', { className:'font-serif text-base font-bold text-ink-900 mt-1 leading-snug group-hover:text-gold-700 transition line-clamp-2' }, item.title),
+        h('p', { className:'text-sm text-slate-500 mt-1 line-clamp-2' }, item.summary),
+        h('div', { className:'mt-2 flex items-center gap-2 text-xs text-slate-500' },
+          h(Icon, { name:'user-round', className:'w-3 h-3 text-gold-600' }),
+          h('span', null, item.narasumber || 'Redaksi')
+        )
+      )
+    )
+  );
+}
+
+// ================= PEMBANTU UI =================
+function SectionTitle({ icon, title, action }) {
+  return h('div', { className:'flex items-center gap-2 mb-5' },
+    icon && h(Icon, { name:icon, className:'w-5 h-5 text-gold-600' }),
+    h('h2', { className:'font-serif text-xl font-bold text-ink-900' }, title),
+    h('div', { className:'flex-1 h-px bg-slate-200' }),
+    action
+  );
+}
+
+function EmptyState({ icon = 'inbox', title = 'Belum ada data', desc }) {
+  return h('div', { className:'text-center py-16' },
+    h(Icon, { name:icon, className:'w-12 h-12 text-slate-300 mx-auto mb-3' }),
+    h('p', { className:'text-slate-600 font-semibold' }, title),
+    desc && h('p', { className:'text-sm text-slate-400 mt-1' }, desc)
+  );
+}
+
+function SkeletonGrid({ count = 6 }) {
+  return h('div', { className:'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' },
+    Array.from({ length: count }).map((_, i) =>
+      h('div', { key:i, className:'h-72 bg-slate-200 rounded-xl animate-pulse' }))
+  );
+}
+
+function ErrorState({ onRetry }) {
+  return h('div', { className:'text-center py-16' },
+    h(Icon, { name:'alert-triangle', className:'w-12 h-12 text-rose-500 mx-auto mb-3' }),
+    h('p', { className:'text-slate-700 font-semibold' }, 'Gagal memuat data'),
+    h('p', { className:'text-sm text-slate-500 mt-1 mb-4' }, 'Periksa koneksi Anda atau coba lagi.'),
+    h('button', { onClick:onRetry, className:'px-4 py-2 rounded-lg bg-ink-900 text-white text-sm font-semibold hover:bg-ink-800' }, 'Coba Lagi')
+  );
+}
+
+// ================= HOME VIEW =================
+function HomeView({ data }) {
+  const [activeFeatured, setActiveFeatured] = useState(0);
+  const featured = (data.berita || []).filter(b => b.featured).slice(0, 5);
+  const latestBerita = (data.berita || []).filter(b => !b.featured).slice(0, 6);
+  const trending = [...(data.berita || [])].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0, 5);
+  const featuredAnalisa = (data.analisa || []).filter(a => a.featured).slice(0, 4);
+  const latestOpini = (data.opini || []).slice(0, 4);
+  const latestPutusan = (data.putusan || []).slice(0, 4);
+  const featuredLembaga = (data.lembaga || []).filter(l => l.featured).slice(0, 4);
+  const latestKonsultasi = (data.konsultasi || []).slice(0, 4);
+
+  useEffect(() => {
+    if (featured.length <= 1) return;
+    const interval = setInterval(() => setActiveFeatured(prev => (prev + 1) % featured.length), 6000);
+    return () => clearInterval(interval);
+  }, [featured.length]);
+
+  return h('div', { className:'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8' },
+
+    // HERO CAROUSEL
+    featured.length > 0 && h('div', { className:'relative mb-10 rounded-2xl overflow-hidden bg-ink-950 h-[400px] md:h-[500px] shadow-xl' },
+      featured.map((article, index) =>
+        h('div', { key:article.id, className:'absolute inset-0 transition-opacity duration-700 ' + (index === activeFeatured ? 'opacity-100' : 'opacity-0 pointer-events-none') },
+          h('img', { src:article.image_url || FALLBACK_IMG, alt:article.title, className:'absolute inset-0 w-full h-full object-cover', onError:(e)=>{e.target.src=FALLBACK_IMG;} }),
+          h('div', { className:'absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/60 to-transparent' }),
+          h('div', { className:'absolute bottom-0 left-0 right-0 p-6 md:p-10' },
+            h('span', { className:'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500 text-ink-950 mb-4' }, article.category || 'Berita'),
+            h('h2', { className:'font-serif text-xl md:text-4xl font-bold text-white leading-tight mb-3 max-w-3xl cursor-pointer hover:text-gold-300 transition line-clamp-3',
+              onClick:()=>navigate('/berita/' + article.slug) }, article.title),
+            h('p', { className:'text-slate-300 text-xs md:text-base max-w-2xl line-clamp-2 mb-4' }, article.summary),
+            h('div', { className:'flex items-center gap-4 text-sm text-slate-400' },
+              h('span', { className:'flex items-center gap-1' }, h(Icon, { name:'clock', className:'w-4 h-4 text-gold-400' }), formatTanggal(article.published_at)),
+              h('span', { className:'flex items-center gap-1' }, h(Icon, { name:'eye', className:'w-4 h-4 text-gold-400' }), (article.views||0).toLocaleString('id-ID'))
+            )
+          )
+        )
+      ),
+      featured.length > 1 && h(F, null,
+        h('button', { onClick:()=>setActiveFeatured(p=>(p-1+featured.length)%featured.length), 'aria-label':'Sebelumnya',
+          className:'absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 hover:bg-black/60 text-white transition' },
+          h(Icon, { name:'chevron-left', className:'w-5 h-5' })),
+        h('button', { onClick:()=>setActiveFeatured(p=>(p+1)%featured.length), 'aria-label':'Berikutnya',
+          className:'absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 hover:bg-black/60 text-white transition' },
+          h(Icon, { name:'chevron-right', className:'w-5 h-5' })),
+        h('div', { className:'absolute bottom-4 right-6 flex gap-2' },
+          featured.map((_, i) =>
+            h('button', { key:i, onClick:()=>setActiveFeatured(i), 'aria-label':'Slide ' + (i+1),
+              className:'h-2 rounded-full transition-all ' + (i === activeFeatured ? 'bg-gold-400 w-6' : 'bg-white/40 w-2') }))
+        )
+      )
+    ),
+
+    // MAIN GRID
+    h('div', { className:'grid lg:grid-cols-3 gap-10' },
+      h('div', { className:'lg:col-span-2 space-y-12' },
+
+        // BERITA
+        h('div', null,
+          h(SectionTitle, { icon:'newspaper', title:'Berita Terbaru',
+            action:h('a', { href:'/berita', onClick:(e)=>{e.preventDefault();navigate('/berita');}, className:'text-xs font-semibold text-gold-700 hover:text-gold-800' }, 'Lihat Semua →') }),
+          latestBerita.length > 0
+            ? h('div', { className:'grid md:grid-cols-2 gap-6' },
+                latestBerita.map(a => h(BeritaCard, { key:a.id, item:a, onClick:()=>navigate('/berita/' + a.slug) })))
+            : h(EmptyState, { title:'Belum ada berita' })
+        ),
+
+        // ANALISA
+        featuredAnalisa.length > 0 && h('div', null,
+          h(SectionTitle, { icon:'scale', title:'Analisa Pilihan',
+            action:h('a', { href:'/analisa', onClick:(e)=>{e.preventDefault();navigate('/analisa');}, className:'text-xs font-semibold text-gold-700 hover:text-gold-800' }, 'Lihat Semua →') }),
+          h('div', { className:'grid sm:grid-cols-2 gap-6' },
+            featuredAnalisa.map(a => h(AnalisaCard, { key:a.id, item:a, onClick:()=>navigate('/analisa/' + a.slug) })))
+        ),
+
+        // OPINI
+        latestOpini.length > 0 && h('div', null,
+          h(SectionTitle, { icon:'pen-line', title:'Opini Terbaru',
+            action:h('a', { href:'/opini', onClick:(e)=>{e.preventDefault();navigate('/opini');}, className:'text-xs font-semibold text-gold-700 hover:text-gold-800' }, 'Lihat Semua →') }),
+          h('div', { className:'space-y-4' },
+            latestOpini.map(o => h(OpiniCard, { key:o.id, item:o, onClick:()=>navigate('/opini/' + o.slug) })))
+        ),
+
+        // LEMBAGA
+        featuredLembaga.length > 0 && h('div', null,
+          h(SectionTitle, { icon:'building-2', title:'Lembaga Hukum',
+            action:h('a', { href:'/lembaga', onClick:(e)=>{e.preventDefault();navigate('/lembaga');}, className:'text-xs font-semibold text-gold-700 hover:text-gold-800' }, 'Lihat Semua →') }),
+          h('div', { className:'grid grid-cols-2 md:grid-cols-4 gap-5' },
+            featuredLembaga.map(l => h(LembagaCard, { key:l.id, item:l, onClick:()=>navigate('/lembaga/' + l.slug) })))
+        )
+      ),
+
+      // SIDEBAR
+      h('aside', { className:'space-y-10' },
+        // TRENDING
+        h('div', null,
+          h(SectionTitle, { icon:'trending-up', title:'Trending' }),
+          h('div', { className:'bg-ink-900 rounded-xl p-2 shadow-sm' },
+            trending.length > 0
+              ? trending.map(a =>
+                  h('div', { key:a.id, onClick:()=>navigate('/berita/' + a.slug),
+                    className:'group flex gap-3 p-3 rounded-lg hover:bg-ink-800 cursor-pointer transition border-b border-ink-800 last:border-0' },
+                    h('span', { className:'text-2xl font-serif font-bold text-gold-500/60 group-hover:text-gold-400 leading-none flex-shrink-0 w-6' }, ''),
+                    h('div', { className:'flex-1 min-w-0' },
+                      h('h4', { className:'text-sm font-semibold text-white leading-snug line-clamp-2 group-hover:text-gold-300 transition' }, a.title),
+                      h('span', { className:'text-xs text-slate-500 flex items-center gap-1 mt-1' },
+                        h(Icon, { name:'eye', className:'w-3 h-3' }), (a.views||0).toLocaleString('id-ID'), ' dibaca')
+                    )
+                  ))
+              : h(EmptyState, { title:'Belum ada trending' })
+          )
+        ),
+        // PUTUSAN
+        latestPutusan.length > 0 && h('div', null,
+          h(SectionTitle, { icon:'gavel', title:'Putusan Terbaru',
+            action:h('a', { href:'/putusan', onClick:(e)=>{e.preventDefault();navigate('/putusan');}, className:'text-xs font-semibold text-gold-700 hover:text-gold-800' }, 'Semua →') }),
+          h('div', { className:'space-y-3' },
+            latestPutusan.map(p => h(PutusanCard, { key:p.id, item:p, onClick:()=>navigate('/putusan/' + p.slug) })))
+        ),
+        // KONSULTASI
+        latestKonsultasi.length > 0 && h('div', null,
+          h(SectionTitle, { icon:'message-circle', title:'Konsultasi',
+            action:h('a', { href:'/konsultasi', onClick:(e)=>{e.preventDefault();navigate('/konsultasi');}, className:'text-xs font-semibold text-gold-700 hover:text-gold-800' }, 'Semua →') }),
+          h('div', { className:'space-y-3' },
+            latestKonsultasi.map(k => h(KonsultasiCard, { key:k.id, item:k, onClick:()=>navigate('/konsultasi/' + k.slug) })))
+        )
+      )
+    )
+  );
+}
+
+// ================= LIST VIEW =================
+function ListView({ type, data }) {
+  const cfg = TYPES[type];
+  const items = data[type] || [];
+
+  let body;
+  if (items.length === 0) {
+    body = h(EmptyState, { icon:cfg.icon, title:'Belum ada ' + cfg.title.toLowerCase() });
+  } else if (type === 'tokoh') {
+    body = null;
+  } else if (type === 'lembaga') {
+    body = h('div', { className:'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' },
+      items.map(p => h(LembagaCard, { key:p.id, item:p, onClick:()=>navigate('/lembaga/' + p.slug) })));
+  } else if (type === 'putusan') {
+    body = h('div', { className:'space-y-4' },
+      items.map(p => h(PutusanCard, { key:p.id, item:p, onClick:()=>navigate('/putusan/' + p.slug) })));
+  } else if (type === 'opini') {
+    body = h('div', { className:'space-y-4' },
+      items.map(o => h(OpiniCard, { key:o.id, item:o, onClick:()=>navigate('/opini/' + o.slug) })));
+  } else if (type === 'konsultasi') {
+    body = h('div', { className:'grid md:grid-cols-2 gap-4' },
+      items.map(k => h(KonsultasiCard, { key:k.id, item:k, onClick:()=>navigate('/konsultasi/' + k.slug) })));
+  } else if (type === 'analisa') {
+    body = h('div', { className:'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' },
+      items.map(a => h(AnalisaCard, { key:a.id, item:a, onClick:()=>navigate('/analisa/' + a.slug) })));
+  } else {
+    body = h('div', { className:'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' },
+      items.map(a => h(BeritaCard, { key:a.id, item:a, onClick:()=>navigate('/' + type + '/' + a.slug) })));
+  }
+
+  return h('div', { className:'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10' },
+    h('div', { className:'mb-8 pb-6 border-b-2 border-gold-500' },
+      h('div', { className:'flex items-center gap-3 mb-2' },
+        h('div', { className:'bg-ink-900 p-2 rounded-lg' }, h(Icon, { name:cfg.icon, className:'w-5 h-5 text-gold-400' })),
+        h('h1', { className:'font-serif text-3xl font-extrabold text-ink-900' }, cfg.title)
+      ),
+      h('p', { className:'text-slate-500' }, cfg.desc),
+      h('p', { className:'text-sm text-slate-400 mt-2' }, items.length + ' entri ditemukan')
+    ),
+    body
+  );
+}
+
+// ================= DETAIL VIEW =================
+function DetailView({ type, slug, data }) {
+  const collection = data[type] || [];
+  const item = collection.find(x => x.slug === slug);
+
+  useEffect(() => {
+    if (!item) return;
+
+    // Schema
+    let schemaType = 'NewsArticle';
+    if (type === 'opini' || type === 'analisa') schemaType = 'Article';
+    if (type === 'putusan') schemaType = 'Article';
+    if (type === 'lembaga') schemaType = 'GovernmentOrganization';
+    if (type === 'konsultasi') schemaType = 'QAPage';
+
+    const schema = {
+      '@context':'https://schema.org', '@type':schemaType,
+      'headline': item.title, 'name': item.title,
+      'image': [item.image_url || FALLBACK_IMG],
+      'datePublished': item.published_at || item.tanggal_putusan,
+      'dateModified': item.published_at || item.tanggal_putusan,
+      'author': { '@type':'Person', 'name': item.author || item.narasumber || 'Redaksi LexNews' },
+      'publisher': {
+        '@type':'Organization','name':'LexNews',
+        'logo': { '@type':'ImageObject','url':'https://lexnews.id/favicon.ico' }
+      },
+      'description': item.summary
+    };
+
+    const schemaScript = document.createElement('script');
+    schemaScript.type = 'application/ld+json';
+    schemaScript.text = JSON.stringify(schema);
+    document.head.appendChild(schemaScript);
+
+    // OG meta dinamis
+    const metaTags = [
+      { property:'og:title', content: item.title },
+      { property:'og:description', content: item.summary || '' },
+      { property:'og:image', content: item.image_url || FALLBACK_IMG },
+      { property:'og:url', content: window.location.href },
+      { property:'og:type', content: 'article' },
+      { name:'twitter:card', content: 'summary_large_image' },
+      { name:'twitter:title', content: item.title },
+      { name:'twitter:description', content: item.summary || '' },
+      { name:'twitter:image', content: item.image_url || FALLBACK_IMG },
+      { name:'description', content: item.summary || '' },
+    ];
+    const added = metaTags.map(({property, name, content}) => {
+      const el = document.createElement('meta');
+      if (property) el.setAttribute('property', property);
+      if (name) el.setAttribute('name', name);
+      el.setAttribute('content', content);
+      document.head.appendChild(el);
+      return el;
+    });
+
+    return () => {
+      document.head.removeChild(schemaScript);
+      added.forEach(el => el.parentNode && el.parentNode.removeChild(el));
+    };
+  }, [item, type]);
+
+  useEffect(() => { window.scrollTo({ top:0, behavior:'smooth' }); }, [slug]);
+
+  if (!item) {
+    return h('div', { className:'max-w-3xl mx-auto px-4 py-20 text-center' },
+      h(Icon, { name:'file-question', className:'w-16 h-16 text-slate-300 mx-auto mb-4' }),
+      h('h1', { className:'text-2xl font-bold text-ink-900 mb-2' }, 'Konten tidak ditemukan'),
+      h('p', { className:'text-slate-500 mb-6' }, 'Alamat yang Anda akses tidak tersedia atau sudah dihapus.'),
+      h('button', { onClick:()=>navigate('/' + type), className:'px-5 py-2.5 rounded-lg bg-ink-900 text-white font-semibold hover:bg-ink-800' }, 'Kembali ke ' + (TYPES[type]?.title || type))
+    );
+  }
+
+  const rawContent = item.content || item.description || '';
+  const cleanHTML = sanitizeHTML(rawContent);
+  const finalHTML = injectReadAlso(cleanHTML, data, item);
+
+  const BackBtn = h('button', { onClick:()=>navigate('/' + type),
+    className:'inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-gold-700 mb-6 transition-colors' },
+    h(Icon, { name:'arrow-left', className:'w-4 h-4' }),
+    ' Kembali ke ' + (TYPES[type]?.title || type));
+
+  // ===== BERITA / OPINI / ANALISA (article layout) =====
+  if (type === 'berita' || type === 'opini' || type === 'analisa') {
+    const related = collection.filter(x => x.id !== item.id).slice(0, 3);
+    const articleLabel = type === 'berita' ? (item.category || 'Berita')
+      : type === 'opini' ? 'Opini'
+      : 'Analisa';
+
+    return h('div', { className:'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8' },
+      BackBtn,
+      h('div', { className:'grid lg:grid-cols-3 gap-8' },
+        h('article', { className:'lg:col-span-2' },
+          h('span', { className:'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500 text-ink-950 mb-4' }, articleLabel),
+          h('h1', { className:'font-serif text-3xl md:text-4xl font-bold text-ink-900 leading-tight mb-4' }, item.title),
+          h('div', { className:'flex flex-wrap items-center gap-4 text-sm text-slate-500 mb-6 pb-6 border-b border-slate-200' },
+            item.author && h('span', { className:'font-semibold text-ink-800 flex items-center gap-1.5' },
+              h(Icon, { name:'user-round', className:'w-4 h-4 text-gold-600' }), item.author,
+              item.author_title && h('span', { className:'font-normal text-slate-400' }, ' — ', item.author_title)),
+            item.published_at && h('span', { className:'flex items-center gap-1' },
+              h(Icon, { name:'clock', className:'w-4 h-4' }), formatTanggalWaktu(item.published_at))
+          ),
+          item.image_url && h('div', { className:'mb-8' },
+            h('div', { className:'rounded-xl overflow-hidden bg-slate-200 shadow' },
+              h('img', { src:item.image_url, alt:item.image_alt || item.title, className:'w-full h-auto object-cover',
+                onError:(e)=>{e.target.src=FALLBACK_IMG;} })),
+            item.image_alt && h('p', { className:'text-sm text-slate-500 mt-2 text-center' }, item.image_alt)
+          ),
+          h('div', { className:'article-body text-base md:text-lg', dangerouslySetInnerHTML:{ __html:finalHTML } }),
+          h(ShareButtons, { title:item.title })
+        ),
+        h('aside', { className:'space-y-8' },
+          related.length > 0 && h('div', null,
+            h(SectionTitle, { icon:'newspaper', title:'Terkait' }),
+            h('div', { className:'space-y-4' },
+              related.map(r => h(BeritaCard, { key:r.id, item:r, variant:'horizontal', onClick:()=>navigate('/' + type + '/' + r.slug) })))
+          )
+        )
+      )
+    );
+  }
+
+  // ===== PUTUSAN =====
+  if (type === 'putusan') {
+    return h('div', { className:'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8' },
+      BackBtn,
+      h('div', { className:'bg-white rounded-2xl overflow-hidden shadow-lg' },
+        item.image_url && h('img', { src:item.image_url, alt:item.title, className:'w-full h-64 object-cover',
+          onError:(e)=>{e.target.src=FALLBACK_IMG;} }),
+        h('div', { className:'p-6 md:p-10' },
+          h('span', { className:'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-ink-900 text-gold-300 mb-3' }, 'Putusan'),
+          h('h1', { className:'font-serif text-2xl md:text-3xl font-bold text-ink-900 mb-4' }, item.title),
+          h('div', { className:'bg-ink-50 border border-ink-100 rounded-xl p-5 mb-6' },
+            h('div', { className:'grid grid-cols-1 sm:grid-cols-2 gap-4' },
+              item.nomor_perkara && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Nomor Perkara'),
+                h('p', { className:'text-sm font-bold text-ink-900 mt-0.5 font-mono' }, item.nomor_perkara)),
+              item.pengadilan && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Pengadilan'),
+                h('p', { className:'text-sm font-bold text-ink-900 mt-0.5' }, item.pengadilan)),
+              item.tanggal_putusan && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Tanggal Putusan'),
+                h('p', { className:'text-sm font-bold text-ink-900 mt-0.5' }, formatTanggal(item.tanggal_putusan))),
+              item.amar && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Amar'),
+                h('p', { className:'text-sm font-bold text-ink-900 mt-0.5' }, item.amar))
+            )
+          ),
+          h('div', { className:'article-body text-base md:text-lg', dangerouslySetInnerHTML:{ __html:finalHTML } }),
+          h(ShareButtons, { title:item.title })
+        )
+      )
+    );
+  }
+
+  // ===== LEMBAGA =====
+  if (type === 'lembaga') {
+    return h('div', { className:'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8' },
+      BackBtn,
+      h('div', { className:'bg-white rounded-2xl overflow-hidden shadow-lg' },
+        h('div', { className:'relative h-64 md:h-80' },
+          item.image_url && h('img', { src:item.image_url, alt:item.title, className:'w-full h-full object-cover',
+            onError:(e)=>{e.target.src=FALLBACK_IMG;} }),
+          h('div', { className:'absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/40 to-transparent' }),
+          h('div', { className:'absolute bottom-0 left-0 right-0 p-6 md:p-10' },
+            h('span', { className:'text-[10px] font-bold uppercase tracking-wider text-gold-300' }, item.jenis || 'Lembaga'),
+            h('h1', { className:'font-serif text-2xl md:text-4xl font-extrabold text-white leading-tight mt-1' }, item.title))
+        ),
+        h('div', { className:'p-6 md:p-10' },
+          h('div', { className:'bg-gold-50 border border-gold-100 rounded-xl p-5 md:p-6 mb-8 shadow-sm' },
+            h('h3', { className:'font-bold text-ink-900 text-lg mb-4 flex items-center gap-2 border-b border-gold-200 pb-2' },
+              h(Icon, { name:'info', className:'w-5 h-5 text-gold-600' }), 'Informasi Lembaga'),
+            h('div', { className:'grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6' },
+              item.jenis && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Jenis'),
+                h('p', { className:'text-sm font-medium text-ink-900 mt-0.5' }, item.jenis)),
+              item.alamat && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Alamat'),
+                h('p', { className:'text-sm font-medium text-ink-900 mt-0.5' }, item.alamat)),
+              item.telepon && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Telepon'),
+                h('p', { className:'text-sm font-medium text-ink-900 mt-0.5' }, item.telepon)),
+              item.website_url && h('div', null,
+                h('p', { className:'text-xs font-semibold text-slate-500 uppercase tracking-wider' }, 'Website'),
+                h('a', { href:item.website_url, target:'_blank', rel:'noopener noreferrer',
+                  className:'text-sm font-medium text-gold-700 hover:underline mt-0.5 block' }, item.website_url))
+            ),
+            (item.website_url || item.telepon) && h('div', { className:'mt-5 pt-4 border-t border-gold-200' },
+              h('div', { className:'flex flex-wrap gap-3' },
+                item.website_url && h('a', { href:item.website_url, target:'_blank', rel:'noopener noreferrer',
+                  className:'flex items-center gap-2 bg-white border border-slate-200 hover:border-gold-500 hover:text-gold-700 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm' },
+                  h(Icon, { name:'globe', className:'w-4 h-4 text-gold-600' }), ' Kunjungi Website'),
+                item.telepon && h('a', { href:'tel:' + item.telepon,
+                  className:'flex items-center gap-2 bg-white border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm' },
+                  h(Icon, { name:'phone', className:'w-4 h-4 text-emerald-600' }), ' Hubungi')
+              )
+            )
+          ),
+          h('div', { className:'article-body text-base md:text-lg', dangerouslySetInnerHTML:{ __html:finalHTML } }),
+          h(ShareButtons, { title:item.title })
+        )
+      )
+    );
+  }
+
+  // ===== KONSULTASI =====
+  if (type === 'konsultasi') {
+    return h('div', { className:'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8' },
+      BackBtn,
+      h('div', { className:'bg-white rounded-2xl overflow-hidden shadow-lg p-6 md:p-10' },
+        h('span', { className:'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500 text-ink-950 mb-3' }, item.kategori || 'Konsultasi'),
+        h('h1', { className:'font-serif text-2xl md:text-3xl font-bold text-ink-900 mb-2' }, item.title),
+        item.penanya && h('p', { className:'text-sm text-slate-500 mb-6 pb-6 border-b border-slate-200 flex items-center gap-1.5' },
+          h(Icon, { name:'user-round', className:'w-4 h-4 text-gold-600' }),
+          'Ditanyakan oleh ', h('strong', { className:'text-ink-800' }, item.penanya),
+          item.published_at && h(F, null, h('span', { className:'text-slate-300 mx-1' }, '\u00B7'), formatTanggal(item.published_at))
+        ),
+        h('div', { className:'bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-lg mb-6' },
+          h('p', { className:'text-sm font-semibold text-emerald-900 flex items-center gap-2' },
+            h(Icon, { name:'message-circle', className:'w-4 h-4' }), 'Jawaban Ahli')),
+        h('div', { className:'article-body text-base md:text-lg', dangerouslySetInnerHTML:{ __html:finalHTML } }),
+        item.narasumber && h('div', { className:'mt-8 pt-6 border-t border-slate-200' },
+          h('div', { className:'flex items-center gap-3' },
+            h('div', { className:'w-10 h-10 rounded-full bg-ink-900 flex items-center justify-center' },
+              h(Icon, { name:'scale', className:'w-5 h-5 text-gold-400' })),
+            h('div', null,
+              h('p', { className:'text-xs text-slate-500 uppercase tracking-wider font-semibold' }, 'Narasumber'),
+              h('p', { className:'font-bold text-ink-900' }, item.narasumber))
+          )
+        ),
+        h(ShareButtons, { title:item.title })
+      )
+    );
+  }
+
+  return null;
+}
+
+// ================= SEARCH VIEW =================
+function SearchView({ query }) {
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
+    getData().then(data => {
+      if (!mounted) return;
+      const q = query.toLowerCase();
+      const combined = [];
+      Object.keys(TYPES).forEach(t => {
+        (data[t] || []).forEach(item => combined.push({ ...item, _type:t }));
+      });
+      const filtered = combined.filter(item => {
+        const hay = [
+          item.title, item.name, item.summary, item.description,
+          item.bio, item.category, item.author, item.narasumber,
+          item.penanya, item.pengadilan, item.nomor_perkara
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+      setResults(filtered);
+      setLoading(false);
+    }).catch(() => setLoading(false));
+    return () => { mounted = false; };
+  }, [query]);
+
+  return h('div', { className:'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10' },
+    h('h1', { className:'font-serif text-2xl font-bold text-ink-900 mb-2' }, 'Hasil Pencarian'),
+    h('p', { className:'text-slate-500 mb-8' },
+      'Kata kunci: ', h('strong', { className:'text-gold-700' }, '"' + query + '"'),
+      ' — ', loading ? 'memuat...' : results.length + ' hasil'),
+    loading ? h(SkeletonGrid, { count:3 })
+      : results.length === 0
+        ? h(EmptyState, { icon:'search-x', title:'Tidak ada hasil', desc:'Coba kata kunci lain.' })
+        : h('div', { className:'space-y-4' },
+            results.map((item, i) => h('div', {
+              key:i, onClick:()=>navigate('/' + item._type + '/' + item.slug),
+              className:'bg-white rounded-xl border border-slate-100 p-5 hover:border-gold-200 hover:shadow cursor-pointer transition-all'
+            },
+              h('span', { className:'inline-block text-[10px] font-bold uppercase tracking-wider text-gold-700 bg-gold-50 px-2 py-0.5 rounded mb-2' }, TYPES[item._type]?.title || item._type),
+              h('h3', { className:'font-serif text-lg font-bold text-ink-900 mb-1 hover:text-gold-700' }, item.title || item.name),
+              h('p', { className:'text-sm text-slate-500 line-clamp-2' }, item.summary || item.description)
+            ))
+          )
+  );
+}
+
+// ================= APP =================
+function App() {
+  const [route, setRoute] = useState(parsePath());
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState(null);
+
+  useEffect(() => {
+    function onPop() { setRoute(parsePath()); setSearchQuery(null); }
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onPop);
+    };
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
+    getData().then(d => { if (mounted) { setData(d); setLoading(false); } })
+      .catch(err => { if (mounted) { setError(err); setLoading(false); } });
+    return () => { mounted = false; };
+  }, []);
+
+  function handleSearch(q) { setSearchQuery(q); window.scrollTo({ top:0 }); }
+  function retry() {
+    setError(null); setLoading(true);
+    getData().then(d => { setData(d); setLoading(false); }).catch(e => { setError(e); setLoading(false); });
+  }
+
+  // document.title
+  useEffect(() => {
+    if (searchQuery) { document.title = 'Cari "' + searchQuery + '" — ' + SITE.name; return; }
+    const { view, slug } = route;
+    if (view === 'home') { document.title = SITE.name + ' — ' + SITE.tagline; }
+    else {
+      let title = TYPES[view]?.title || view;
+      if (slug && data) {
+        const item = (data[view] || []).find(x => x.slug === slug);
+        if (item) title = item.title || item.name;
+      }
+      document.title = title + ' — ' + SITE.name;
+    }
+  }, [route, data, searchQuery]);
+
+  let content;
+  if (loading) {
+    content = h('div', { className:'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12' },
+      h('div', { className:'animate-pulse space-y-8' },
+        h('div', { className:'h-96 bg-slate-200 rounded-2xl' }),
+        h(SkeletonGrid, { count:3 })
+      )
+    );
+  } else if (error) { content = h(ErrorState, { onRetry:retry }); }
+  else if (searchQuery) { content = h(SearchView, { query:searchQuery }); }
+  else if (route.view === 'home') { content = h(HomeView, { data }); }
+  else if (route.slug) { content = h(DetailView, { type:route.view, slug:route.slug, data }); }
+  else { content = h(ListView, { type:route.view, data }); }
+
+  return h('div', { className:'min-h-screen bg-paper flex flex-col' },
+    h(Header, { currentRoute:route, onSearch:handleSearch }),
+    h('main', { className:'flex-1' }, content),
+    h(Footer)
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(h(App));
 </script>
 </body>
 </html>
