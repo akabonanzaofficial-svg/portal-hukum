@@ -34,14 +34,14 @@ tailwind.config = {
     },
     fontFamily: {
       sans:['Inter','system-ui','sans-serif'],
-      serif:['"Playfair Display"','Georgia','serif'],
+      serif:['Fraunces','Georgia','serif'],
     }
   }}
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -50,15 +50,31 @@ tailwind.config = {
 
 <style>
   body { font-family:'Inter',system-ui,sans-serif; background:#f7f5f0; color:#101a30; }
+  
+  /* Pengaturan Font Fraunces untuk tampilan modern & elegan */
+  .font-serif, h1, h2, h3 { 
+    font-family: 'Fraunces', Georgia, serif; 
+    font-variation-settings: 'SOFT' 30, 'WONK' 0; 
+  }
+  
   .article-body { font-family:'Inter',system-ui,sans-serif; line-height:1.85; color:#2b3550; }
   .article-body p { margin-bottom:1.1rem; }
+  
   .article-body p:first-of-type::first-letter {
-    font-family:'Playfair Display',serif; font-size:3.2rem; line-height:1;
+    font-family:'Fraunces',Georgia,serif; font-variation-settings: 'SOFT' 30, 'WONK' 0;
+    font-size:3.4rem; line-height:1;
     float:left; padding-right:.6rem; padding-top:.3rem; color:#a9822c; font-weight:700;
   }
-  .article-body h2 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:#101a30; margin:1.5rem 0 .75rem; }
-  .article-body h3 { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:#101a30; margin:1.25rem 0 .5rem; }
-  .article-body blockquote { border-left:3px solid #c9a13b; padding-left:1.25rem; margin:1.5rem 0; font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:#1e2f52; }
+  
+  .article-body h2 { font-size:1.4rem; font-weight:700; color:#101a30; margin:1.5rem 0 .75rem; }
+  .article-body h3 { font-size:1.15rem; font-weight:700; color:#101a30; margin:1.25rem 0 .5rem; }
+  
+  .article-body blockquote { 
+    border-left:3px solid #c9a13b; padding-left:1.25rem; margin:1.5rem 0; 
+    font-family:'Fraunces',Georgia,serif; font-variation-settings: 'SOFT' 30, 'WONK' 0; 
+    font-style:italic; font-size:1.1rem; color:#1e2f52; 
+  }
+  
   .article-body a { color:#a9822c; text-decoration:underline; }
   .article-body ul, .article-body ol { margin:0 0 1rem 1.25rem; }
   .article-body ul { list-style:disc; } .article-body ol { list-style:decimal; }
@@ -146,6 +162,9 @@ const DATA_FALLBACK = {
 
     { id:8, slug:'merger-ritel-lolos-kppu', title:'Merger Dua Raksasa Ritel Lolos Penilaian KPPU dengan Syarat', summary:'KPPU menyatakan rencana penggabungan dua perusahaan ritel terbesar tidak menimbulkan efek monopolistik dengan sejumlah syarat tertentu.', category:'Bisnis', author:'Ahmad Fauzan', image_url:'https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg?auto=compress&w=800', published_at:'2026-11-28T16:00:00Z', featured:false, views:2950,
       content:'<p>Komisi Pengawas Persaingan Usaha (KPPU) resmi menyatakan rencana penggabungan usaha dua perusahaan ritel terbesar di tanah air tidak menimbulkan efek monopolistik dan dapat dilanjutkan dengan pemenuhan syarat tertentu.</p><p>Dalam kajian pasarnya, lembaga tersebut menilai persaingan tetap berjalan sehat karena kehadiran pemain daring yang terus bertumbuh menekan struktur pasar.</p><p>Meski demikian, pihak pengawas menetapkan kewajiban pasca-penggabungan berupa transparansi harga, larangan penyalahgunaan posisi dominan, dan pelaporan berkala.</p>' },
+
+    { id:9, slug:'vonis-bebas-iptek-picu-debat', title:'Vonis Bebas dalam Perkara Tindak Pidana Iptek Memicu Debat Publik', summary:'Majelis hakim menjatuhkan vonis bebas dalam perkara dugaan penyalahgunaan teknologi dan informasi, memicu pro-kontra di kalangan pengamat hukum pidana.', category:'Pidana', author:'Bimo Ardiansyah', image_url:'https://images.pexels.com/photos/1589526/pexels-photo-1589526.jpeg?auto=compress&w=800', published_at:'2026-11-27T09:00:00Z', featured:false, views:5540,
+      content:'<p>Majelis hakim menjatuhkan vonis bebas dalam perkara dugaan tindak pidana di bidang teknologi informasi yang mendapat sorotan publik luas. Majelis menilai elemen kesalahan terdakwa tidak terbukti secara sah dan meyakinkan.</p><p>Dalam pertimbangannya, majelis menekankan prinsip praduga tak bersalah serta pentingnya bukti elektronik yang diproses sesuai hukum acara pidana.</p><p>Para pengamat hukum memberikan respons beragam. Sebagian menilai vonis tersebut menunjukkan keberanian majelis menjaga independensi; sebagian lainnya mendesak penyidik memperbaiki kualitas penanganan perkara digital.</p>' }
   ],
 
   opini: [
@@ -188,6 +207,13 @@ const DATA_FALLBACK = {
 
     { id:4, slug:'restorative-justice-pembaruan-hukum-pidana', title:'Restorative Justice dalam Pembaruan Hukum Pidana Indonesia', summary:'KUHP baru membuka ruang yang lebih luas bagi penerapan keadilan restoratif, namun implementasinya memerlukan pedoman yang jelas.', author:'Prof. Sri Wahyuni, S.H., M.H.', author_title:'Guru Besar Hukum Pidana', bidang:'Hukum Pidana', referensi:['UU No. 1 Tahun 2023 (KUHP Baru)'], image_url:'https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&w=800', published_at:'2026-11-20T11:00:00Z', featured:false,
       content:'<p>Keadilan restoratif (restorative justice) adalah paradigma yang memandang kejahatan bukan sekadar pelanggaran terhadap negara, melainkan juga pelanggaran terhadap relasi antarindividu dalam masyarakat.</p><p>KUHP baru (UU No. 1 Tahun 2023) memberikan pengakuan yang lebih eksplisit terhadap pendekatan ini, khususnya untuk tindak pidana ringan dan delik aduan.</p><p>Namun, efektivitas penerapannya akan sangat bergantung pada pedoman yang jelas, kapasitas aparat penegak hukum, dan penerimaan masyarakat.</p>' },
+
+    { id:5, slug:'analisis-uu-tpks-2026', title:'Analisis Yuridis Revisi UU Tipikor dan Dampaknya bagi Penindakan', summary:'Revisi UU Tipikor membawa angin segar, namun juga menimbulkan tantangan baru dalam pembuktian unsur memperkaya diri sendiri.', author:'Dr. Fajar Kurniawan, S.H., M.H.', author_title:'Pakar Hukum Pidana', bidang:'Hukum Pidana', referensi:['UU Tipikor'], image_url:'https://images.pexels.com/photos/5669602/pexels-photo-5669602.jpeg?auto=compress&w=800', published_at:'2026-11-15T08:00:00Z', featured:false,
+      content:'<p>Undang-Undang Tindak Pidana Korupsi yang baru saja disahkan membawa sejumlah perubahan fundamental. Salah satu yang paling disorot adalah perumusan unsur kerugian keuangan negara dan pemulihan aset.</p><p>Pendekatan baru ini menempatkan pemulihan aset sebagai prioritas, sejalan dengan tren internasional dalam pemberantasan korupsi. Namun, praktisi hukum mengingatkan pentingnya sinkronisasi dengan UU lain.</p>' },
+    { id:6, slug:'tantangan-perlindungan-konsumen-e-commerce', title:'Tantangan Hukum Perlindungan Konsumen di Era E-Commerce', summary:'Transaksi lintas batas dan anonimitas penjual menuntut penguatan regulasi perlindungan konsumen digital.', author:'Rina Melati, S.H., LL.M.', author_title:'Pengamat Hukum Bisnis', bidang:'Hukum Bisnis', referensi:['UU Perlindungan Konsumen','UU ITE'], image_url:'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&w=800', published_at:'2026-11-10T10:30:00Z', featured:false,
+      content:'<p>Pertumbuhan e-commerce yang masif tidak selalu diiringi dengan perlindungan konsumen yang memadai. Kasus penipuan online dan barang tidak sesuai pesanan masih sering terjadi.</p><p>Regulasi yang ada dinilai belum sepenuhnya mengakomodasi karakteristik transaksi digital yang serba cepat dan lintas yurisdiksi.</p>' },
+    { id:7, slug:'kedudukan-hukum-mediasi-sengketa-keluarga', title:'Kedudukan Hukum Mediasi dalam Penyelesaian Sengketa Keluarga', summary:'Mediasi non-litigasi menjadi jalur yang lebih humanis dalam menyelesaikan sengketa keluarga dibandingkan jalur pengadilan.', author:'Dra. Ningsih, M.H.', author_title:'Mediator Bersertifikat', bidang:'Hukum Perdata', referensi:['Perma Mediasi'], image_url:'https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&w=800', published_at:'2026-11-05T14:15:00Z', featured:false,
+      content:'<p>Sengketa keluarga seringkali melibatkan emosi yang mendalam. Jalur litigasi di pengadilan kerap kali memperkeruh hubungan antar pihak yang bersengketa.</p><p>Di sinilah peran mediasi menjadi sangat penting. Mediasi menawarkan pendekatan yang lebih kolaboratif dan berorientasi pada win-win solution.</p>' }
   ],
 
   lembaga: [
@@ -387,7 +413,7 @@ function Header({ currentRoute, onSearch }) {
           h('div', { className:'w-11 h-11 rounded-lg bg-gold-500 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform' },
             h(Icon, { name:'scale', className:'w-6 h-6 text-ink-950' })),
           h('div', null,
-            h('h1', { className:'font-serif text-2xl font-bold leading-none text-white' },
+            h('h1', { className:'font-serif text-2xl font-bold leading-none text-white tracking-tight' },
               'Lex', h('span', { className:'text-gold-400' }, 'News')),
             h('p', { className:'text-[10px] uppercase tracking-[0.25em] text-slate-400 mt-1' }, SITE.tagline)
           )
@@ -663,10 +689,17 @@ function ErrorState({ onRetry }) {
 // ================= HOME VIEW =================
 function HomeView({ data }) {
   const [activeFeatured, setActiveFeatured] = useState(0);
+  
+  // Mengambil 5 berita utama untuk Hero
   const featured = (data.berita || []).filter(b => b.featured).slice(0, 5);
+  
+  // Pastikan mengambil tepat 6 berita non-featured
   const latestBerita = (data.berita || []).filter(b => !b.featured).slice(0, 6);
+  
+  // Mengambil tepat 4 analisa tanpa mempedulikan status featured
+  const featuredAnalisa = (data.analisa || []).slice(0, 4);
+  
   const trending = [...(data.berita || [])].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0, 5);
-  const featuredAnalisa = (data.analisa || []).filter(a => a.featured).slice(0, 4);
   const latestOpini = (data.opini || []).slice(0, 4);
   const latestPutusan = (data.putusan || []).slice(0, 4);
   const featuredLembaga = (data.lembaga || []).filter(l => l.featured).slice(0, 4);
